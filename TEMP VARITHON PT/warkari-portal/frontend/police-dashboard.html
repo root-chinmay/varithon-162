@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Police Dashboard - Warkari Safety Portal</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .police-section {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+
+        .incident-item {
+            padding: 15px;
+            background: #f8f9fa;
+            border-left: 4px solid #e74c3c;
+            border-radius: 6px;
+            margin-bottom: 10px;
+        }
+
+        .incident-item.resolved {
+            border-left-color: #27ae60;
+            background: #d4edda;
+        }
+
+        .incident-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .incident-id {
+            font-weight: 700;
+            color: #e74c3c;
+        }
+
+        .incident-id.resolved {
+            color: #27ae60;
+        }
+
+        .incident-time {
+            font-size: 12px;
+            color: #999;
+        }
+
+        .incident-desc {
+            font-size: 13px;
+            color: #666;
+            margin: 8px 0;
+        }
+
+        .stat-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(231, 76, 60, 0.3);
+        }
+
+        .stat-card.warning {
+            background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+            box-shadow: 0 4px 15px rgba(243, 156, 18, 0.3);
+        }
+
+        .stat-card .number {
+            font-size: 32px;
+            font-weight: 700;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .stat-card .label {
+            font-size: 14px;
+            opacity: 0.95;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #2c3e50;
+            margin: 25px 0 15px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .alert-banner {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .alert-icon {
+            font-size: 32px;
+        }
+
+        .alert-content h3 {
+            margin: 0 0 5px 0;
+        }
+
+        .alert-content p {
+            margin: 0;
+            font-size: 13px;
+            opacity: 0.95;
+        }
+
+        .search-section {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+
+        .search-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+        }
+
+        .search-input {
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .contact-item {
+            padding: 12px;
+            background: #ecf0f1;
+            border-radius: 6px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .contact-info {
+            flex: 1;
+        }
+
+        .contact-name {
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .contact-num {
+            font-size: 13px;
+            color: #999;
+            margin-top: 3px;
+        }
+
+        .call-btn {
+            background: #27ae60;
+            color: white;
+            padding: 8px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 12px;
+        }
+
+        .call-btn:hover {
+            background: #229954;
+        }
+
+        .btn {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 13px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(231, 76, 60, 0.4);
+        }
+
+        .btn-secondary {
+            background: #e0e0e0;
+            color: #333;
+        }
+
+        .btn-secondary:hover {
+            background: #ccc;
+        }
+
+        @media (max-width: 768px) {
+            .stat-cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .contact-item {
+                flex-direction: column;
+                text-align: left;
+            }
+
+            .call-btn {
+                margin-top: 8px;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+        <!-- Header -->
+        <header class="header">
+                <div style="display: flex; justify-content: space-between; align-items: flex-start; width: 100%;">
+                    <h1 data-i18n="headerTitle" style="margin: 0; font-size: 24px;">👮 Police Emergency Dashboard</h1>
+                    <div style="display: flex; flex-direction: column; gap: 8px; align-items: flex-end;">
+                        <div style="display: flex; gap: 10px; align-items: center;">
+                            <span id="policeStatus" style="font-size: 14px; color: #666;"></span>
+                            <button onclick="logout()" class="btn btn-secondary" data-i18n="logout" style="padding: 8px 15px; font-size: 12px;">Logout</button>
+                        </div>
+                        <select id="languageSelector" onchange="changeLanguage(this.value)" class="search-input" style="padding: 6px 10px; font-size: 12px; width: auto;">
+                            <option value="en">English</option>
+                            <option value="mr">मराठी</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="container">
+            <!-- Alert Banner -->
+            <div class="alert-banner">
+                <div class="alert-icon">🚨</div>
+                <div class="alert-content">
+                    <h3 data-i18n="alertTitle">Emergency Services Access</h3>
+                    <p data-i18n="alertDesc">Access pilgrim information and connect with families for emergency situations.</p>
+                </div>
+            </div>
+
+            <!-- Emergency Stats -->
+            <div class="stat-cards">
+                <div class="stat-card warning">
+                    <span class="number" id="pendingIncidents">0</span>
+                    <span class="label" data-i18n="statPending">Pending Incidents</span>
+                </div>
+                <div class="stat-card">
+                    <span class="number" id="resolvedCount">0</span>
+                    <span class="label" data-i18n="statResolved">Resolved Today</span>
+                </div>
+                <div class="stat-card warning">
+                    <span class="number" id="totalPilgrims">0</span>
+                    <span class="label" data-i18n="statTotalPilgrims">Total Pilgrims</span>
+                </div>
+                <div class="stat-card">
+                    <span class="number" id="familiesConnected">0</span>
+                    <span class="label" data-i18n="statFamilies">Families Connected</span>
+                </div>
+            </div>
+
+            <!-- Pilgrim Search -->
+            <div class="search-section">
+                <h2 class="section-title" data-i18n="searchTitle">🔍 Search Pilgrim</h2>
+                <div class="search-grid">
+                    <input type="text" class="search-input" id="searchId" placeholder="Registration ID" data-i18n-placeholder="placeholderRegId"
+                           onkeyup="searchPilgrim()">
+                    <input type="tel" class="search-input" id="searchPhone" placeholder="Phone Number" data-i18n-placeholder="placeholderPhone"
+                           onkeyup="searchPilgrim()">
+                    <input type="text" class="search-input" id="searchName" placeholder="Name" data-i18n-placeholder="placeholderName"
+                           onkeyup="searchPilgrim()">
+                </div>
+                <div id="searchResults" style="margin-top: 15px;"></div>
+            </div>
+
+            <!-- Active Incidents -->
+            <div class="police-section">
+                <h2 class="section-title" data-i18n="activeIncidentsTitle">⚠️ Active Incidents</h2>
+                <div id="incidentsList">
+                    <div style="padding: 15px; text-align: center; color: #999; font-size: 13px;" data-i18n="noActiveIncidents">
+                        No active incidents
+                    </div>
+                </div>
+            </div>
+
+            <!-- Family Contact List -->
+            <div class="police-section">
+                <h2 class="section-title" data-i18n="emergencyContactsTitle">📞 Emergency Contacts</h2>
+                <div style="background: #ecf0f1; padding: 15px; border-radius: 6px; margin-bottom: 15px;">
+                    <p style="margin: 0; color: #666; font-size: 13px;" data-i18n="emergencyContactsDesc">
+                        Quick access to family members for emergency communication.
+                    </p>
+                </div>
+                <div id="contactsList">
+                    <div style="padding: 15px; text-align: center; color: #999; font-size: 13px;" data-i18n="searchAboveContact">
+                        Search for a pilgrim above to view family contact
+                    </div>
+                </div>
+            </div>
+
+            <!-- Incident Report -->
+            <div class="police-section">
+                <h2 class="section-title" data-i18n="logIncidentTitle">📋 Log New Incident</h2>
+                <form onsubmit="submitPoliceIncident(event)" style="display: flex; flex-direction: column; gap: 10px;">
+                    <input type="text" placeholder="Pilgrim Registration ID" id="policeIncidentPilgrim" data-i18n-placeholder="placeholderPilgrimRegId" required 
+                           class="search-input">
+                    <select id="incidentType" required class="search-input">
+                        <option value="" data-i18n="selectIncidentTypeDefault">-- Select Incident Type --</option>
+                        <option value="missing" data-i18n="typeMissing">Missing Pilgrim</option>
+                        <option value="injury" data-i18n="typeInjury">Injury/Emergency</option>
+                        <option value="theft" data-i18n="typeTheft">Theft/Robbery</option>
+                        <option value="assault" data-i18n="typeAssault">Assault</option>
+                        <option value="medical" data-i18n="typeMedical">Medical Emergency</option>
+                        <option value="other" data-i18n="typeOther">Other</option>
+                    </select>
+                    <textarea placeholder="Incident details..." id="incidentDetails" data-i18n-placeholder="placeholderIncidentDetails" required rows="4"
+                               class="search-input" style="font-family: Arial; resize: vertical;"></textarea>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;" data-i18n="submitIncident">📢 Submit Incident</button>
+                </form>
+            </div>
+
+            <!-- Actions -->
+            <div style="display: flex; gap: 10px; margin: 30px 0;">
+                <button class="btn btn-primary" onclick="refreshData()" style="flex: 1; padding: 15px;" data-i18n="refreshIncidents">🔄 Refresh Incidents</button>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p data-i18n="footerText">Warkari Safety Portal | Police Dashboard | Emergency Services | Walk with Faith. Pay with Trust. 🚩</p>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="access-control.js"></script>
+    <script>
+        const policeState = {
+            allPilgrims: [],
+            incidents: [],
+            selectedPilgrim: null
+        };
+
+        // ---------- Language / i18n ----------
+        const translations = {
+            en: {
+                headerTitle: '👮 Police Emergency Dashboard',
+                logout: 'Logout',
+                alertTitle: 'Emergency Services Access',
+                alertDesc: 'Access pilgrim information and connect with families for emergency situations.',
+                statPending: 'Pending Incidents',
+                statResolved: 'Resolved Today',
+                statTotalPilgrims: 'Total Pilgrims',
+                statFamilies: 'Families Connected',
+                searchTitle: '🔍 Search Pilgrim',
+                placeholderRegId: 'Registration ID',
+                placeholderPhone: 'Phone Number',
+                placeholderName: 'Name',
+                searchAbove: 'Search for a pilgrim above',
+                noMatches: 'No matches found',
+                activeIncidentsTitle: '⚠️ Active Incidents',
+                noActiveIncidents: 'No active incidents',
+                noIncidentsRecorded: 'No incidents recorded',
+                emergencyContactsTitle: '📞 Emergency Contacts',
+                emergencyContactsDesc: 'Quick access to family members for emergency communication.',
+                searchAboveContact: 'Search for a pilgrim above to view family contact',
+                logIncidentTitle: '📋 Log New Incident',
+                placeholderPilgrimRegId: 'Pilgrim Registration ID',
+                selectIncidentTypeDefault: '-- Select Incident Type --',
+                typeMissing: 'Missing Pilgrim',
+                typeInjury: 'Injury/Emergency',
+                typeTheft: 'Theft/Robbery',
+                typeAssault: 'Assault',
+                typeMedical: 'Medical Emergency',
+                typeOther: 'Other',
+                placeholderIncidentDetails: 'Incident details...',
+                submitIncident: '📢 Submit Incident',
+                refreshIncidents: '🔄 Refresh Incidents',
+                footerText: 'Warkari Safety Portal | Police Dashboard | Emergency Services | Walk with Faith. Pay with Trust. 🚩',
+                policeDefaultName: 'Police',
+                markResolved: 'Mark Resolved',
+                pilgrimLabel: 'Pilgrim:',
+                typeLabel: 'Type:',
+                statusLabel: 'Status:',
+                statusResolved: 'RESOLVED',
+                statusReported: 'REPORTED',
+                idLabel: 'ID:',
+                phoneLabel: 'Phone:',
+                registeredLabel: 'Registered:',
+                familyContactLabel: 'Family Contact',
+                familyMemberLabel: 'Family Member:',
+                naText: 'N/A',
+                callFamily: '📞 Call Family',
+                fillAllFields: 'Please fill all fields',
+                incidentLoggedAlert: '✓ Incident Logged\n\nIncident ID: ',
+                incidentResolvedAlert: '✓ Incident marked as resolved',
+                dataRefreshedAlert: '✓ Data refreshed'
+            },
+            mr: {
+                headerTitle: '👮 पोलीस आपत्कालीन डॅशबोर्ड',
+                logout: 'लॉगआउट',
+                alertTitle: 'आपत्कालीन सेवा प्रवेश',
+                alertDesc: 'आपत्कालीन परिस्थितीत वारकऱ्यांची माहिती मिळवा आणि कुटुंबीयांशी संपर्क साधा.',
+                statPending: 'प्रलंबित घटना',
+                statResolved: 'आज निकाली काढलेल्या',
+                statTotalPilgrims: 'एकूण वारकरी',
+                statFamilies: 'जोडलेली कुटुंबे',
+                searchTitle: '🔍 वारकरी शोधा',
+                placeholderRegId: 'नोंदणी क्रमांक',
+                placeholderPhone: 'फोन नंबर',
+                placeholderName: 'नाव',
+                searchAbove: 'वरील रकान्यांत वारकरी शोधा',
+                noMatches: 'कोणतीही जुळणी आढळली नाही',
+                activeIncidentsTitle: '⚠️ सक्रिय घटना',
+                noActiveIncidents: 'कोणतीही सक्रिय घटना नाही',
+                noIncidentsRecorded: 'कोणतीही घटना नोंदवलेली नाही',
+                emergencyContactsTitle: '📞 आपत्कालीन संपर्क',
+                emergencyContactsDesc: 'आपत्कालीन संवादासाठी कुटुंबीयांपर्यंत जलद पोहोच.',
+                searchAboveContact: 'कुटुंबाचा संपर्क पाहण्यासाठी वरील रकान्यांत वारकरी शोधा',
+                logIncidentTitle: '📋 नवीन घटना नोंदवा',
+                placeholderPilgrimRegId: 'वारकरी नोंदणी क्रमांक',
+                selectIncidentTypeDefault: '-- घटनेचा प्रकार निवडा --',
+                typeMissing: 'हरवलेला वारकरी',
+                typeInjury: 'दुखापत/आणीबाणी',
+                typeTheft: 'चोरी/दरोडा',
+                typeAssault: 'हल्ला',
+                typeMedical: 'वैद्यकीय आणीबाणी',
+                typeOther: 'इतर',
+                placeholderIncidentDetails: 'घटनेचा तपशील...',
+                submitIncident: '📢 घटना सादर करा',
+                refreshIncidents: '🔄 घटना रिफ्रेश करा',
+                footerText: 'वारकरी सुरक्षा पोर्टल | पोलीस डॅशबोर्ड | आपत्कालीन सेवा | श्रद्धेने चाला. विश्वासाने पैसे द्या. 🚩',
+                policeDefaultName: 'पोलीस',
+                markResolved: 'निकाली काढा',
+                pilgrimLabel: 'वारकरी:',
+                typeLabel: 'प्रकार:',
+                statusLabel: 'स्थिती:',
+                statusResolved: 'निकाली काढले',
+                statusReported: 'नोंदवले',
+                idLabel: 'आयडी:',
+                phoneLabel: 'फोन:',
+                registeredLabel: 'नोंदणी:',
+                familyContactLabel: 'कुटुंब संपर्क',
+                familyMemberLabel: 'कुटुंब सदस्य:',
+                naText: 'लागू नाही',
+                callFamily: '📞 कुटुंबाला कॉल करा',
+                fillAllFields: 'कृपया सर्व माहिती भरा',
+                incidentLoggedAlert: '✓ घटना नोंदवली\n\nघटना आयडी: ',
+                incidentResolvedAlert: '✓ घटना निकाली काढल्याचे चिन्हांकित केले',
+                dataRefreshedAlert: '✓ माहिती रिफ्रेश केली'
+            }
+        };
+
+        let currentLang = localStorage.getItem('warkariLang') || 'en';
+
+        function T(key) {
+            return (translations[currentLang] && translations[currentLang][key])
+                || translations.en[key]
+                || key;
+        }
+
+        function applyLanguage() {
+            document.getElementById('languageSelector').value = currentLang;
+            document.documentElement.lang = currentLang;
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                el.textContent = T(el.getAttribute('data-i18n'));
+            });
+
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                el.placeholder = T(el.getAttribute('data-i18n-placeholder'));
+            });
+
+            // Re-render dynamic sections so they pick up the new language too
+            displayIncidents();
+            searchPilgrim();
+            updatePoliceStatus();
+        }
+
+        function changeLanguage(lang) {
+            currentLang = lang;
+            localStorage.setItem('warkariLang', lang);
+            applyLanguage();
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            loadPoliceData();
+            displayStats();
+            applyLanguage();
+            updatePoliceStatus();
+        });
+
+        function loadPoliceData() {
+            // Load all pilgrims
+            policeState.allPilgrims = JSON.parse(localStorage.getItem('warkariUsers') || '[]');
+            
+            // Load incidents
+            policeState.incidents = JSON.parse(localStorage.getItem('incidents') || '[]');
+        }
+
+        function displayStats() {
+            // Pilgrims count
+            document.getElementById('totalPilgrims').textContent = policeState.allPilgrims.length;
+
+            // Incidents
+            const pending = policeState.incidents.filter(i => i.status !== 'resolved');
+            document.getElementById('pendingIncidents').textContent = pending.length;
+
+            const resolved = policeState.incidents.filter(i => i.status === 'resolved').length;
+            document.getElementById('resolvedCount').textContent = resolved;
+
+            // Families connected (unique family IDs with incidents)
+            const uniqueFamilies = new Set(policeState.allPilgrims.map(p => p.familyId));
+            document.getElementById('familiesConnected').textContent = uniqueFamilies.size;
+        }
+
+        function displayIncidents() {
+            const incidentsList = document.getElementById('incidentsList');
+            const incidents = policeState.incidents.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+
+            if (incidents.length === 0) {
+                incidentsList.innerHTML = `<div style="padding: 15px; text-align: center; color: #999; font-size: 13px;">${T('noIncidentsRecorded')}</div>`;
+                return;
+            }
+
+            incidentsList.innerHTML = incidents.slice(0, 20).map(inc => `
+                <div class="incident-item ${inc.status}">
+                    <div class="incident-header">
+                        <span class="incident-id ${inc.status}">${inc.id}</span>
+                        <span class="incident-time">${new Date(inc.timestamp).toLocaleString()}</span>
+                    </div>
+                    <div style="background: white; padding: 10px; border-radius: 4px; margin-bottom: 8px;">
+                        <strong>${T('pilgrimLabel')}</strong> ${inc.pilgrim}<br>
+                        <strong>${T('typeLabel')}</strong> ${inc.type.toUpperCase()}<br>
+                        <strong>${T('statusLabel')}</strong> <span style="color: ${inc.status === 'resolved' ? '#27ae60' : '#e74c3c'}; font-weight: 600;">${inc.status === 'resolved' ? T('statusResolved') : (inc.status === 'reported' ? T('statusReported') : inc.status.toUpperCase())}</span>
+                    </div>
+                    <div class="incident-desc">${inc.description}</div>
+                    ${inc.status !== 'resolved' ? 
+                        `<div style="margin-top: 8px; display: flex; gap: 8px;">
+                            <button class="btn btn-primary" onclick="resolveIncident('${inc.id}')" style="flex: 1; padding: 8px;">${T('markResolved')}</button>
+                        </div>` : ''}
+                </div>
+            `).join('');
+        }
+
+        function searchPilgrim() {
+            const searchId = (document.getElementById('searchId').value || '').trim().toLowerCase();
+            const searchPhone = (document.getElementById('searchPhone').value || '').trim().toLowerCase();
+            const searchName = (document.getElementById('searchName').value || '').trim().toLowerCase();
+
+            if (!searchId && !searchPhone && !searchName) {
+                document.getElementById('searchResults').innerHTML = '';
+                document.getElementById('contactsList').innerHTML = 
+                    `<div style="padding: 15px; text-align: center; color: #999; font-size: 13px;">${T('searchAbove')}</div>`;
+                return;
+            }
+
+            const results = policeState.allPilgrims.filter(p => {
+                const idMatch = searchId && (
+                    String(p.registrationId || '').toLowerCase().includes(searchId) ||
+                    String(p.id || '').toLowerCase().includes(searchId)
+                );
+                const phoneMatch = searchPhone && (
+                    String(p.warkariPhone || '').toLowerCase().includes(searchPhone) ||
+                    String(p.mobileNumber || '').toLowerCase().includes(searchPhone) ||
+                    String(p.phone || '').toLowerCase().includes(searchPhone) ||
+                    String(p.familyPhone || '').toLowerCase().includes(searchPhone)
+                );
+                const nameMatch = searchName && (
+                    String(p.warkariName || '').toLowerCase().includes(searchName) ||
+                    String(p.name || '').toLowerCase().includes(searchName) ||
+                    String(p.familyName || '').toLowerCase().includes(searchName) ||
+                    String(p.familyMember || '').toLowerCase().includes(searchName)
+                );
+                return idMatch || phoneMatch || nameMatch;
+            });
+
+            const resultsDiv = document.getElementById('searchResults');
+
+            if (results.length === 0) {
+                resultsDiv.innerHTML = `<div style="padding: 10px; color: #999; font-size: 13px;">${T('noMatches')}</div>`;
+                return;
+            }
+
+            resultsDiv.innerHTML = results.map(p => {
+                const regId = p.registrationId || p.id;
+                const name = p.warkariName || p.name || 'Warkari';
+                const phone = p.warkariPhone || p.mobileNumber || p.phone || T('naText');
+                return `
+                    <div class="contact-item" onclick="selectPilgrim('${regId}')" style="cursor: pointer;">
+                        <div class="contact-info">
+                            <div class="contact-name">👤 ${name}</div>
+                            <div class="contact-num">${T('idLabel')} ${regId} | ${T('phoneLabel')} ${phone}</div>
+                        </div>
+                        <button type="button" class="btn btn-secondary" onclick="selectPilgrim('${regId}')" style="font-size: 11px; padding: 4px 8px;">Select</button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function selectPilgrim(regId) {
+            const pilgrim = policeState.allPilgrims.find(p => p.registrationId === regId || p.id === regId);
+            if (!pilgrim) return;
+
+            policeState.selectedPilgrim = pilgrim;
+
+            const name = pilgrim.warkariName || pilgrim.name || 'Pilgrim';
+            const pilgrimPhone = pilgrim.warkariPhone || pilgrim.mobileNumber || pilgrim.phone || T('naText');
+            const familyName = pilgrim.familyName || pilgrim.familyMember || 'Family Contact';
+            const familyPhone = pilgrim.familyPhone || pilgrim.emergencyContact || '';
+
+            // Auto-fill incident form
+            const incidentInput = document.getElementById('policeIncidentPilgrim');
+            if (incidentInput) {
+                incidentInput.value = pilgrim.registrationId || pilgrim.id;
+            }
+
+            // Display contacts
+            const contactsList = document.getElementById('contactsList');
+            contactsList.innerHTML = `
+                <div class="contact-item">
+                    <div class="contact-info">
+                        <div class="contact-name">👤 ${name}</div>
+                        <div class="contact-num">${T('idLabel')} ${pilgrim.registrationId || pilgrim.id}</div>
+                        <div class="contact-num">${T('phoneLabel')} ${pilgrimPhone}</div>
+                        <div class="contact-num">${T('registeredLabel')} ${pilgrim.timestamp ? new Date(pilgrim.timestamp).toLocaleDateString() : 'Active'}</div>
+                    </div>
+                </div>
+                <div style="background: #e8f4f8; padding: 14px; border-radius: 8px; margin-top: 10px; border: 1px solid #bce2ee;">
+                    <div style="font-weight: 700; color: #1e3a8a; margin-bottom: 6px;">📞 ${T('familyContactLabel')}</div>
+                    <div style="font-size: 13px; margin-bottom: 4px;"><strong>${T('familyMemberLabel')}</strong> ${familyName}</div>
+                    <div style="font-size: 13px; margin-bottom: 10px;"><strong>Phone:</strong> ${familyPhone || T('naText')}</div>
+                    <div style="display: flex; gap: 8px;">
+                        <button type="button" class="call-btn" onclick="callFamilyMember('${familyPhone}', '${familyName}')" style="flex: 1; padding: 9px;">${T('callFamily')}</button>
+                        <button type="button" class="btn btn-secondary" onclick="openIncidentForPilgrim('${pilgrim.registrationId || pilgrim.id}')" style="flex: 1; padding: 9px; font-size: 12px;">🚨 Log Incident</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function callFamilyMember(phone, name) {
+            if (!phone) {
+                alert('No family phone number is registered for this pilgrim.');
+                return;
+            }
+            if (confirm(`Connect emergency call to ${name || 'Family'} (${phone})?`)) {
+                window.location.href = `tel:${phone}`;
+            }
+        }
+
+        function openIncidentForPilgrim(regId) {
+            const input = document.getElementById('policeIncidentPilgrim');
+            if (input) {
+                input.value = regId;
+                input.focus();
+                input.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        function submitPoliceIncident(event) {
+            event.preventDefault();
+            
+            const pilgrim = document.getElementById('policeIncidentPilgrim').value;
+            const type = document.getElementById('incidentType').value;
+            const details = document.getElementById('incidentDetails').value;
+
+            if (!type || !details) {
+                alert(T('fillAllFields'));
+                return;
+            }
+
+            const incident = {
+                id: 'INC-POLICE-' + Date.now(),
+                pilgrim: pilgrim,
+                type: type,
+                description: details,
+                reportedBy: 'police',
+                timestamp: new Date().toISOString(),
+                status: 'reported'
+            };
+
+            policeState.incidents.push(incident);
+            localStorage.setItem('incidents', JSON.stringify(policeState.incidents));
+
+            const alerts = JSON.parse(localStorage.getItem('securityAlerts') || '[]');
+            alerts.push({
+                type: (type || 'INCIDENT').toUpperCase().replace(/\s+/g, '_'),
+                message: `Police incident logged for ${pilgrim}: ${details}`,
+                timestamp: new Date().toISOString(),
+                registrationId: pilgrim
+            });
+            localStorage.setItem('securityAlerts', JSON.stringify(alerts));
+
+            alert(`${T('incidentLoggedAlert')}${incident.id}`);
+
+            // Reset form
+            document.getElementById('policeIncidentPilgrim').value = '';
+            document.getElementById('incidentType').value = '';
+            document.getElementById('incidentDetails').value = '';
+
+            displayIncidents();
+            displayStats();
+        }
+
+        function resolveIncident(incidentId) {
+            const incident = policeState.incidents.find(i => i.id === incidentId);
+            if (!incident) return;
+
+            incident.status = 'resolved';
+            incident.resolvedAt = new Date().toISOString();
+            localStorage.setItem('incidents', JSON.stringify(policeState.incidents));
+
+            alert(T('incidentResolvedAlert'));
+            displayIncidents();
+            displayStats();
+        }
+
+        function refreshData() {
+            loadPoliceData();
+            displayStats();
+            displayIncidents();
+            alert(T('dataRefreshedAlert'));
+        }
+
+        function updatePoliceStatus() {
+            const status = document.getElementById('policeStatus');
+            const session = getActiveSession();
+            status.textContent = `👮 ${session.userName || T('policeDefaultName')}`;
+        }
+    </script>
+</body>
+</html>

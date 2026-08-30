@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Warkari Registration</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: linear-gradient(135deg, #fff7e8, #f7f2ff); margin: 0; padding: 24px; color: #1f2937; }
+        .top-bar { max-width: 720px; margin: 0 auto 12px auto; display: flex; justify-content: flex-end; align-items: flex-end; gap: 10px; flex-direction: column; }
+        .top-bar-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+        .logout-btn { background: #b91c1c; color: #fff; border: none; border-radius: 10px; padding: 8px 16px; font-weight: bold; cursor: pointer; font-size: 0.9rem; }
+        .lang-selector-wrap { display: flex; align-items: center; gap: 6px; }
+        .lang-selector-wrap label { font-size: 0.85rem; font-weight: 600; color: #4b5563; }
+        #languageSelect { padding: 6px 10px; border: 1px solid #d1d5db; border-radius: 10px; font-size: 0.9rem; background: #fff; cursor: pointer; }
+        .container { max-width: 720px; margin: 0 auto; background: white; border-radius: 20px; box-shadow: 0 20px 40px rgba(0,0,0,0.08); padding: 28px; }
+        h1 { margin-top: 0; color: #7a4d19; }
+        .subtitle { color: #6b7280; margin-bottom: 18px; }
+        .field-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+        .form-group { display: flex; flex-direction: column; gap: 8px; }
+        label { font-weight: 600; }
+        input, select { padding: 12px 14px; border: 1px solid #d1d5db; border-radius: 12px; font-size: 1rem; }
+        .btn-row { display: flex; gap: 12px; margin-top: 24px; flex-wrap: wrap; }
+        button { border: none; border-radius: 12px; padding: 12px 22px; font-weight: bold; cursor: pointer; }
+        .primary { background: #8c5b2b; color: #fff; }
+        .secondary { background: #e5e7eb; color: #111827; }
+        .note { margin-top: 14px; color: #4b5563; }
+    </style>
+</head>
+<body>
+    <!--
+      Note: this page did not originally contain a logout button, so the
+      language dropdown below is placed in a top-right action bar under a
+      logout button placeholder. If you already have a real logout button
+      elsewhere (e.g. a shared header/nav include), just move the
+      "lang-selector-wrap" div under that button and delete the placeholder
+      logout button below.
+    -->
+    <div class="top-bar">
+        <div class="top-bar-actions">
+            <button class="logout-btn" type="button" onclick="window.location.href='login.html'" data-i18n="logout">Logout</button>
+            <div class="lang-selector-wrap">
+                <label for="languageSelect" data-i18n="languageLabel">Language</label>
+                <select id="languageSelect">
+                    <option value="en">English</option>
+                    <option value="mr">मराठी</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <h1 data-i18n="title">Warkari Registration</h1>
+        <div class="subtitle" data-i18n="subtitle">Register as a pilgrim to access payments, QR scanning, and trip support services.</div>
+
+        <form id="roleForm">
+            <div class="field-grid">
+                <div class="form-group">
+                    <label data-i18n="fullName">Full Name</label>
+                    <input type="text" name="warkariName" required />
+                </div>
+                <div class="form-group">
+                    <label data-i18n="age">Age</label>
+                    <input type="number" name="warkariAge" min="1" required />
+                </div>
+                <div class="form-group">
+                    <label data-i18n="phoneNumber">Phone Number</label>
+                    <input type="tel" name="warkariPhone" maxlength="10" required />
+                </div>
+                <div class="form-group">
+                    <label data-i18n="familyMemberName">Family Member Name</label>
+                    <input type="text" name="familyName" required />
+                </div>
+                <div class="form-group">
+                    <label data-i18n="familyPhone">Family Phone</label>
+                    <input type="tel" name="familyPhone" maxlength="10" required />
+                </div>
+                <div class="form-group">
+                    <label data-i18n="familyEmail">Family Email</label>
+                    <input type="email" name="familyEmail" required />
+                </div>
+                <div class="form-group">
+                    <label data-i18n="totalAmount">Total Amount</label>
+                    <input type="number" name="totalAmount" min="0" value="0" required />
+                </div>
+                <div class="form-group">
+                    <label data-i18n="dailyLimit">Daily Limit</label>
+                    <input type="number" name="dailyLimit" min="0" value="0" required />
+                </div>
+                <div class="form-group">
+                    <label data-i18n="pinLabel">Set 4-6 Digit PIN</label>
+                    <input type="password" name="pin" maxlength="6" pattern="\d{4,6}" required />
+                </div>
+            </div>
+
+            <div class="btn-row">
+                <button class="primary" type="submit" data-i18n="createAccount">Create Warkari Account</button>
+                <button class="secondary" type="button" onclick="window.location.href='login.html'" data-i18n="backToLogin">Back to Login</button>
+            </div>
+        </form>
+
+        <div class="note" data-i18n="note">This role is saved in the Warkari account list and can be used for pilgrim login.</div>
+    </div>
+
+    <script src="login-script.js"></script>
+    <script>
+        const role = new URLSearchParams(window.location.search).get('role') || 'warkari';
+        sessionStorage.setItem('selectedRegistrationRole', role);
+
+        // ---------- Language support ----------
+        const translations = {
+            en: {
+                logout: 'Logout',
+                languageLabel: 'Language',
+                title: 'Warkari Registration',
+                subtitle: 'Register as a pilgrim to access payments, QR scanning, and trip support services.',
+                fullName: 'Full Name',
+                age: 'Age',
+                phoneNumber: 'Phone Number',
+                familyMemberName: 'Family Member Name',
+                familyPhone: 'Family Phone',
+                familyEmail: 'Family Email',
+                totalAmount: 'Total Amount',
+                dailyLimit: 'Daily Limit',
+                pinLabel: 'Set 4-6 Digit PIN',
+                createAccount: 'Create Warkari Account',
+                backToLogin: 'Back to Login',
+                note: 'This role is saved in the Warkari account list and can be used for pilgrim login.',
+                pinError: 'PIN must be between 4 and 6 digits only.',
+                successMessage: 'Warkari registration successful. Please login with your ID/email and PIN.'
+            },
+            mr: {
+                logout: 'लॉगआउट',
+                languageLabel: 'भाषा',
+                title: 'वारकरी नोंदणी',
+                subtitle: 'पेमेंट, QR स्कॅनिंग आणि प्रवास सहाय्य सेवा वापरण्यासाठी वारकरी म्हणून नोंदणी करा.',
+                fullName: 'पूर्ण नाव',
+                age: 'वय',
+                phoneNumber: 'फोन नंबर',
+                familyMemberName: 'कुटुंबातील सदस्याचे नाव',
+                familyPhone: 'कुटुंबाचा फोन नंबर',
+                familyEmail: 'कुटुंबाचा ईमेल',
+                totalAmount: 'एकूण रक्कम',
+                dailyLimit: 'दैनिक मर्यादा',
+                pinLabel: '4-6 अंकी पिन सेट करा',
+                createAccount: 'वारकरी खाते तयार करा',
+                backToLogin: 'लॉगिनवर परत जा',
+                note: 'ही भूमिका वारकरी खाते सूचीमध्ये जतन केली जाते आणि ती वारकरी लॉगिनसाठी वापरली जाऊ शकते.',
+                pinError: 'पिन फक्त 4 ते 6 अंकांदरम्यान असणे आवश्यक आहे.',
+                successMessage: 'वारकरी नोंदणी यशस्वी झाली. कृपया तुमच्या आयडी/ईमेल आणि पिनसह लॉगिन करा.'
+            }
+        };
+
+        const LANG_STORAGE_KEY = 'preferredLanguage';
+
+        function applyLanguage(lang) {
+            const dict = translations[lang] || translations.en;
+            document.querySelectorAll('[data-i18n]').forEach(function (el) {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key]) {
+                    el.textContent = dict[key];
+                }
+            });
+            document.documentElement.setAttribute('lang', lang);
+            localStorage.setItem(LANG_STORAGE_KEY, lang);
+        }
+
+        function getCurrentLanguage() {
+            const select = document.getElementById('languageSelect');
+            return (select && select.value) || translations.en && 'en';
+        }
+
+        const languageSelect = document.getElementById('languageSelect');
+        const savedLang = localStorage.getItem(LANG_STORAGE_KEY) || 'en';
+        languageSelect.value = translations[savedLang] ? savedLang : 'en';
+        applyLanguage(languageSelect.value);
+
+        languageSelect.addEventListener('change', function () {
+            applyLanguage(this.value);
+        });
+        // ---------- End language support ----------
+
+        document.getElementById('roleForm').addEventListener('submit', function (event) {
+            event.preventDefault();
+            const formData = new FormData(this);
+            const pin = formData.get('pin').toString().trim();
+            const currentLang = languageSelect.value;
+            const dict = translations[currentLang] || translations.en;
+
+            if (!/^\d{4,6}$/.test(pin)) {
+                alert(dict.pinError);
+                return;
+            }
+
+            const user = registerUser(role, {
+                id: `WRI-${Date.now().toString().slice(-6)}`,
+                registrationId: `WRI-${Date.now().toString().slice(-8)}`,
+                fullName: formData.get('warkariName').trim(),
+                name: formData.get('warkariName').trim(),
+                email: formData.get('familyEmail').trim(),
+                phone: formData.get('warkariPhone').trim(),
+                warkariName: formData.get('warkariName').trim(),
+                warkariAge: formData.get('warkariAge').trim(),
+                familyName: formData.get('familyName').trim(),
+                familyPhone: formData.get('familyPhone').trim(),
+                familyEmail: formData.get('familyEmail').trim(),
+                totalAmount: formData.get('totalAmount').trim(),
+                dailyLimit: formData.get('dailyLimit').trim(),
+                pin: pin,
+                role: role,
+                timestamp: new Date().toISOString()
+            });
+
+            if (user) {
+                alert(dict.successMessage);
+                window.location.href = 'login.html';
+            }
+        });
+    </script>
+</body>
+</html>

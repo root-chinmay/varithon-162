@@ -1,0 +1,513 @@
+<!-- ============================================
+     WARKARI SAFETY PORTAL - QUICK START GUIDE
+     HTML Version - Open in browser
+     ============================================ -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Warkari Portal - Quick Start Guide</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            overflow: hidden;
+        }
+        header {
+            background: linear-gradient(135deg, #d4a574 0%, #8b6f47 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+        header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+        header p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+        .content {
+            padding: 40px;
+        }
+        .section {
+            margin-bottom: 40px;
+        }
+        .section h2 {
+            color: #8b6f47;
+            border-bottom: 3px solid #d4a574;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+        .section h3 {
+            color: #d4a574;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+        .card {
+            background: #f9f9f9;
+            border-left: 4px solid #d4a574;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        .button-group {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s ease;
+            text-align: center;
+            font-size: 14px;
+        }
+        .btn-primary {
+            background: #d4a574;
+            color: white;
+        }
+        .btn-primary:hover {
+            background: #8b6f47;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(212, 165, 116, 0.3);
+        }
+        .btn-secondary {
+            background: #e0e0e0;
+            color: #333;
+        }
+        .btn-secondary:hover {
+            background: #c0c0c0;
+        }
+        ol, ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+        li {
+            margin-bottom: 8px;
+        }
+        code {
+            background: #f0f0f0;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: monospace;
+        }
+        .code-block {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 15px;
+            border-radius: 6px;
+            overflow-x: auto;
+            margin: 15px 0;
+            font-family: monospace;
+            font-size: 12px;
+        }
+        .status {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+        .status-ready {
+            background: #d4edda;
+            color: #155724;
+        }
+        .status-soon {
+            background: #fff3cd;
+            color: #856404;
+        }
+        footer {
+            background: #f0f0f0;
+            padding: 20px;
+            text-align: center;
+            font-size: 14px;
+            color: #666;
+            border-top: 1px solid #e0e0e0;
+        }
+        .icon {
+            font-size: 24px;
+            margin-right: 10px;
+        }
+        .highlight {
+            background: #fffbea;
+            padding: 4px 8px;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚩 Warkari Safety Portal</h1>
+            <p>Quick Start Guide · Walk with Faith. Pay with Trust.</p>
+        </header>
+
+        <div class="content">
+            <!-- Getting Started -->
+            <div class="section">
+                <h2><span class="icon">🚀</span>Getting Started</h2>
+                
+                <div class="card">
+                    <h3>System Requirements</h3>
+                    <ul>
+                        <li>✅ Modern web browser (Chrome, Firefox, Edge, Safari)</li>
+                        <li>✅ Working internet connection</li>
+                        <li>✅ Camera access (for face capture)</li>
+                        <li>✅ Storage space (for documents)</li>
+                        <li>⚠️ HTTPS or localhost (required for camera)</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>No Installation Required!</h3>
+                    <p>The Warkari Safety Portal works directly in your browser. Simply open the HTML files:</p>
+                    <div class="button-group">
+                        <a href="frontend/index.html" class="btn btn-primary">📝 Registration Page</a>
+                        <a href="frontend/scanner.html" class="btn btn-primary">📱 QR Scanner</a>
+                        <a href="frontend/admin.html" class="btn btn-primary">⚙️ Admin Dashboard</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Features -->
+            <div class="section">
+                <h2><span class="icon">✨</span>Main Features</h2>
+                
+                <div class="card">
+                    <h3>📝 1. Registration & Setup (Family)</h3>
+                    <p><strong>Time Required:</strong> 15-20 minutes</p>
+                    <ol>
+                        <li><strong>Personal Info:</strong> Enter Warkari and family details</li>
+                        <li><strong>Documents:</strong> Upload ID proof, medical information</li>
+                        <li><strong>Funds:</strong> Credit money and set daily limits</li>
+                        <li><strong>Face:</strong> Capture Warkari's face photo</li>
+                        <li><strong>QR:</strong> Generate and download unique QR code</li>
+                    </ol>
+                    <p style="margin-top: 15px;"><strong>Output:</strong> Registration ID & QR code for wristband</p>
+                </div>
+
+                <div class="card">
+                    <h3>📱 2. QR Scanning & Payments (Vendor/Warkari)</h3>
+                    <p><strong>Time Required:</strong> 30 seconds per transaction</p>
+                    <ol>
+                        <li>Scan QR code from wristband</li>
+                        <li>Enter security PIN (4-6 digits)</li>
+                        <li>Choose: View Documents OR Transfer Money</li>
+                        <li>Confirm transaction</li>
+                        <li>SMS alert sent to family instantly</li>
+                    </ol>
+                </div>
+
+                <div class="card">
+                    <h3>⚙️ 3. Admin Dashboard (Volunteers)</h3>
+                    <p><strong>Time Required:</strong> Varies by task</p>
+                    <ul>
+                        <li>View all registrations and statistics</li>
+                        <li>Manage security alerts</li>
+                        <li>Process lost QR replacements</li>
+                        <li>Verify faces at distribution</li>
+                        <li>Generate reports and export data</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Step-by-Step Usage -->
+            <div class="section">
+                <h2><span class="icon">📖</span>Step-by-Step Usage</h2>
+
+                <h3>For Families (Registration)</h3>
+                <div class="card">
+                    <code>frontend/index.html</code>
+                    <div class="code-block">
+Step 1: Enter Warkari name, age, gender, and phone
+Step 2: Enter family contact details (name, phone, email)
+Step 3: Upload documents: ID Proof, Medical Details
+Step 4: Credit funds and set daily spending limit
+Step 5: Set 4-6 digit security PIN
+Step 6: Capture face photo (ensure good lighting)
+Step 7: Review all information
+Step 8: Download QR code → Print on wristband
+                    </div>
+                </div>
+
+                <h3>For Vendors/Warkaris (Transactions)</h3>
+                <div class="card">
+                    <code>frontend/scanner.html</code>
+                    <div class="code-block">
+1. Click "Start Camera" button
+2. Hold wristband up to camera (shows QR code)
+3. System auto-scans QR code
+4. Enter security PIN (same as registration)
+5. Choose action:
+   A. View Documents: See uploaded files & medical info
+   B. Transfer Money: Enter amount and confirm
+6. Transaction complete → SMS to family sent
+                    </div>
+                </div>
+
+                <h3>For Administrators (Management)</h3>
+                <div class="card">
+                    <code>frontend/admin.html</code>
+                    <div class="code-block">
+Login: admin@warkari.com / admin123
+
+Dashboard:
+- View statistics (registrations, amounts, alerts)
+- Recent activity log
+
+Registrations Tab:
+- Search by name or ID
+- Filter by active/disabled
+- Download CSV export
+
+Lost QR Tab:
+- Enter the lost registration ID
+- System automatically:
+  * Disables old QR code
+  * Generates replacement QR
+  * Alerts family of replacement
+
+Reports Tab:
+- Generate transaction reports
+- Security incidents analysis
+- Fund utilization reports
+                    </div>
+                </div>
+            </div>
+
+            <!-- Testing -->
+            <div class="section">
+                <h2><span class="icon">🧪</span>Testing & Demo</h2>
+
+                <div class="card">
+                    <h3>Demo Mode Data</h3>
+                    <p>Use the following for testing:</p>
+                    <div class="code-block">
+Warkari Name: Ramesh Kumar
+Age: 45
+Phone: 9876543210
+Family Phone: 9123456789
+Total Amount: ₹5000
+Daily Limit: ₹500
+PIN: 1234
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Testing Steps</h3>
+                    <ol>
+                        <li>Open <code>index.html</code> in browser</li>
+                        <li>Complete all 5 registration steps</li>
+                        <li>Download the QR code (print or screenshot)</li>
+                        <li>Open <code>scanner.html</code></li>
+                        <li>Scan the QR code (or enter ID manually)</li>
+                        <li>Enter PIN: <code>1234</code></li>
+                        <li>Try transferring ₹100</li>
+                        <li>View the transaction in Admin Dashboard</li>
+                    </ol>
+                </div>
+            </div>
+
+            <!-- Security Features -->
+            <div class="section">
+                <h2><span class="icon">🔐</span>Security Features</h2>
+
+                <div class="card">
+                    <h3>PIN Protection</h3>
+                    <ul>
+                        <li>4-6 digit PIN set during registration</li>
+                        <li>Required for every transaction</li>
+                        <li>3 failed attempts → QR automatically disabled</li>
+                        <li>Family instantly notified on suspicious activity</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>Lost/Stolen Band Protection</h3>
+                    <ul>
+                        <li>Without correct PIN, QR reveals nothing</li>
+                        <li>Every scan attempt logged and alerted</li>
+                        <li>Automatic QR disabling after 3 failures</li>
+                        <li>Instant replacement process for lost bands</li>
+                        <li>Old QR data completely erased</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>Daily Spending Limits</h3>
+                    <ul>
+                        <li>Maximum daily limit prevents overspending</li>
+                        <li>Carried forward across multiple transactions</li>
+                        <li>System resets at midnight</li>
+                        <li>Prevents unauthorized large transactions</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Backend (Optional) -->
+            <div class="section">
+                <h2><span class="icon">🖥️</span>Backend Server (Optional)</h2>
+
+                <div class="card">
+                    <h3>For Production Deployment Only</h3>
+                    <p>The system works completely offline in the browser. Backend is optional unless you need:</p>
+                    <ul>
+                        <li>Centralized database instead of browser storage</li>
+                        <li>Multi-device synchronization</li>
+                        <li>SMS/Email notifications</li>
+                        <li>Advanced security features</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>Start Backend Server</h3>
+                    <div class="code-block">
+cd backend
+npm install
+npm run dev
+
+Server starts at: http://localhost:5000
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tips & Tricks -->
+            <div class="section">
+                <h2><span class="icon">💡</span>Tips & Tricks</h2>
+
+                <div class="card">
+                    <h3>For Better QR Scanning</h3>
+                    <ul>
+                        <li>Ensure good lighting when scanning QR code</li>
+                        <li>Hold wristband steady 15-20cm from camera</li>
+                        <li>Keep camera lens clean</li>
+                        <li>Try different camera angles if scanning fails</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>For Face Photo Capture</h3>
+                    <ul>
+                        <li>Use a well-lit environment (natural light preferred)</li>
+                        <li>Remove sunglasses or accessories</li>
+                        <li>Face should cover ~50% of frame</li>
+                        <li>Look directly at camera</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>Managing Data</h3>
+                    <ul>
+                        <li>Data stored in browser's localStorage</li>
+                        <li>Clear browser cache to reset all data</li>
+                        <li>Use Admin Dashboard to export CSV backup</li>
+                        <li>Different browsers store data separately</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Troubleshooting -->
+            <div class="section">
+                <h2><span class="icon">🐛</span>Troubleshooting</h2>
+
+                <div class="card">
+                    <h3>Camera Not Working?</h3>
+                    <ul>
+                        <li>✅ Check browser camera permissions</li>
+                        <li>✅ Use HTTPS or localhost</li>
+                        <li>✅ Try a different browser</li>
+                        <li>✅ Restart browser and try again</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>QR Code Won't Scan?</h3>
+                    <ul>
+                        <li>✅ Check QR code isn't damaged or blurry</li>
+                        <li>✅ Improve lighting conditions</li>
+                        <li>✅ Enter Registration ID manually instead</li>
+                        <li>✅ Print QR code more clearly if using physical band</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>PIN Not Working?</h3>
+                    <ul>
+                        <li>✅ Ensure PIN is 4-6 digits only</li>
+                        <li>✅ No spaces or special characters</li>
+                        <li>✅ Match the PIN from registration</li>
+                        <li>✅ After 3 failures, QR gets disabled (contact admin)</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>Data Lost After Refresh?</h3>
+                    <ul>
+                        <li>✅ Ensure localStorage is enabled in browser</li>
+                        <li>✅ Don't clear browser cache/cookies</li>
+                        <li>✅ Use same browser (data not synced across browsers)</li>
+                        <li>✅ Use Admin Dashboard to backup data as CSV</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Keyboard Shortcuts -->
+            <div class="section">
+                <h2><span class="icon">⌨️</span>Keyboard Shortcuts</h2>
+
+                <div class="card">
+                    <ul>
+                        <li><code>Enter</code> → Submit form or confirm action</li>
+                        <li><code>Tab</code> → Navigate between fields</li>
+                        <li><code>Shift + Tab</code> → Navigate backwards</li>
+                        <li><code>Ctrl + A</code> → Select all text</li>
+                        <li><code>F12</code> → Open Developer Tools (for debugging)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Support -->
+            <div class="section">
+                <h2><span class="icon">📞</span>Need Help?</h2>
+
+                <div class="card">
+                    <p>For detailed documentation, see: <strong>README.md</strong></p>
+                    <p>For technical details, see: <strong>backend/</strong> folder</p>
+                    <p>For database schema, see: <strong>database/schema.sql</strong></p>
+                </div>
+            </div>
+
+        </div>
+
+        <footer>
+            <p>🚩 Warkari Safety Portal v1.0 · Walk with Faith. Pay with Trust. ·2026 </p>
+            <p style="margin-top: 10px; font-size: 12px;">
+                For educational and commercial use | MIT License
+            </p>
+        </footer>
+    </div>
+</body>
+</html>

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Registration</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: linear-gradient(135deg, #f0f5ff, #f9f3ff); margin: 0; padding: 24px; color: #1f2937; }
+        .container { max-width: 720px; margin: 0 auto; background: white; border-radius: 20px; box-shadow: 0 20px 40px rgba(0,0,0,0.08); padding: 28px; position: relative; }
+
+        .top-bar { display: flex; justify-content: flex-end; align-items: flex-end; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+        .logout-btn { background: #e8eaff; color: #2d3478; border: 1px solid #c3c9ff; border-radius: 10px; padding: 8px 16px; font-weight: bold; cursor: pointer; font-size: 0.9rem; }
+        .logout-btn:hover { background: #dcdfff; }
+        .lang-selector { display: flex; align-items: center; gap: 6px; }
+        .lang-selector label { font-weight: 600; font-size: 0.85rem; color: #4b5563; }
+        .lang-selector select { padding: 6px 10px; border: 1px solid #d1d5db; border-radius: 10px; font-size: 0.9rem; background: #f9fafb; cursor: pointer; }
+
+        h1 { margin-top: 0; color: #2d3478; }
+        .subtitle { color: #6b7280; margin-bottom: 18px; }
+        .field-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+        .form-group { display: flex; flex-direction: column; gap: 8px; }
+        label { font-weight: 600; }
+        input, select { padding: 12px 14px; border: 1px solid #d1d5db; border-radius: 12px; font-size: 1rem; }
+        .btn-row { display: flex; gap: 12px; margin-top: 24px; flex-wrap: wrap; }
+        button { border: none; border-radius: 12px; padding: 12px 22px; font-weight: bold; cursor: pointer; }
+        .primary { background: #2d3478; color: #fff; }
+        .secondary { background: #e5e7eb; color: #111827; }
+        .note { margin-top: 14px; color: #4b5563; }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <!-- Top-right controls: Logout button + Language selector below it -->
+        <div class="top-bar">
+            <button class="logout-btn" type="button" id="logoutBtn" data-i18n="logout">Logout</button>
+            <div class="lang-selector">
+                <label for="languageSelect" data-i18n="languageLabel">Language</label>
+                <select id="languageSelect">
+                    <option value="en">English</option>
+                    <option value="mr">मराठी</option>
+                </select>
+            </div>
+        </div>
+
+        <h1 data-i18n="title">Administrator Registration</h1>
+        <div class="subtitle" data-i18n="subtitle">Register as an admin to manage users, payment flow, and portal operations.</div>
+
+        <form id="roleForm">
+            <div class="field-grid">
+                <div class="form-group">
+                    <label data-i18n="fullName">Full Name</label>
+                    <input type="text" name="fullName" required />
+                </div>
+                <div class="form-group">
+                    <label data-i18n="email">Email Address</label>
+                    <input type="email" name="email" required />
+                </div>
+                <div class="form-group">
+                    <label data-i18n="phone">Phone Number</label>
+                    <input type="tel" name="phone" maxlength="10" required />
+                </div>
+                <div class="form-group">
+                    <label data-i18n="adminLevel">Admin Level</label>
+                    <select name="adminLevel" required>
+                        <option value="" data-i18n="selectOption">Select</option>
+                        <option data-i18n="superAdmin">Super Admin</option>
+                        <option data-i18n="manager">Manager</option>
+                        <option data-i18n="moderator">Moderator</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label data-i18n="department">Department</label>
+                    <input type="text" name="department" required />
+                </div>
+                <div class="form-group">
+                    <label data-i18n="pin">Set 4-6 Digit PIN</label>
+                    <input type="password" name="pin" maxlength="6" pattern="\d{4,6}" required />
+                </div>
+            </div>
+
+            <div class="btn-row">
+                <button class="primary" type="submit" data-i18n="createBtn">Create Admin Account</button>
+                <button class="secondary" type="button" data-i18n="backBtn" onclick="window.location.href='login.html'">Back to Login</button>
+            </div>
+        </form>
+
+        <div class="note" data-i18n="note">Admin registration data is stored separately and can be used for secure admin login.</div>
+    </div>
+
+    <script src="login-script.js"></script>
+    <script>
+        const role = new URLSearchParams(window.location.search).get('role') || 'admin';
+        sessionStorage.setItem('selectedRegistrationRole', role);
+
+        // ---------- Language support ----------
+        const translations = {
+            en: {
+                logout: "Logout",
+                languageLabel: "Language",
+                title: "Administrator Registration",
+                subtitle: "Register as an admin to manage users, payment flow, and portal operations.",
+                fullName: "Full Name",
+                email: "Email Address",
+                phone: "Phone Number",
+                adminLevel: "Admin Level",
+                selectOption: "Select",
+                superAdmin: "Super Admin",
+                manager: "Manager",
+                moderator: "Moderator",
+                department: "Department",
+                pin: "Set 4-6 Digit PIN",
+                createBtn: "Create Admin Account",
+                backBtn: "Back to Login",
+                note: "Admin registration data is stored separately and can be used for secure admin login.",
+                pinAlert: "PIN must be between 4 and 6 digits only.",
+                successAlert: "Admin registration successful. Please login with your ID/email and PIN."
+            },
+            mr: {
+                logout: "लॉगआउट",
+                languageLabel: "भाषा",
+                title: "प्रशासक नोंदणी",
+                subtitle: "वापरकर्ते, पेमेंट प्रक्रिया आणि पोर्टल कामकाज व्यवस्थापित करण्यासाठी प्रशासक म्हणून नोंदणी करा.",
+                fullName: "पूर्ण नाव",
+                email: "ईमेल पत्ता",
+                phone: "फोन नंबर",
+                adminLevel: "प्रशासक स्तर",
+                selectOption: "निवडा",
+                superAdmin: "सुपर अ‍ॅडमिन",
+                manager: "व्यवस्थापक",
+                moderator: "मॉडरेटर",
+                department: "विभाग",
+                pin: "४-६ अंकी पिन सेट करा",
+                createBtn: "प्रशासक खाते तयार करा",
+                backBtn: "लॉगिनवर परत जा",
+                note: "प्रशासक नोंदणी माहिती स्वतंत्रपणे साठवली जाते आणि सुरक्षित प्रशासक लॉगिनसाठी वापरली जाऊ शकते.",
+                pinAlert: "पिन फक्त ४ ते ६ अंकी असणे आवश्यक आहे.",
+                successAlert: "प्रशासक नोंदणी यशस्वी झाली. कृपया तुमच्या आयडी/ईमेल आणि पिनसह लॉगिन करा."
+            }
+        };
+
+        function applyLanguage(lang) {
+            const dict = translations[lang] || translations.en;
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key]) el.textContent = dict[key];
+            });
+
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                const key = el.getAttribute('data-i18n-placeholder');
+                if (dict[key]) el.setAttribute('placeholder', dict[key]);
+            });
+
+            document.documentElement.lang = lang;
+            localStorage.setItem('preferredLanguage', lang);
+        }
+
+        const languageSelect = document.getElementById('languageSelect');
+        // Default is always English unless the user has previously chosen Marathi
+        const savedLang = localStorage.getItem('preferredLanguage') || 'en';
+        languageSelect.value = savedLang;
+        applyLanguage(savedLang);
+
+        languageSelect.addEventListener('change', function () {
+            applyLanguage(this.value);
+        });
+
+        document.getElementById('logoutBtn').addEventListener('click', function () {
+            sessionStorage.clear();
+            window.location.href = 'login.html';
+        });
+        // ---------- End language support ----------
+
+        document.getElementById('roleForm').addEventListener('submit', function (event) {
+            event.preventDefault();
+            const formData = new FormData(this);
+            const pin = formData.get('pin').toString().trim();
+            const lang = localStorage.getItem('preferredLanguage') || 'en';
+            const dict = translations[lang] || translations.en;
+
+            if (!/^\d{4,6}$/.test(pin)) {
+                alert(dict.pinAlert);
+                return;
+            }
+
+            const user = registerUser(role, {
+                id: `ADM-${Date.now().toString().slice(-6)}`,
+                registrationId: `ADM-${Date.now().toString().slice(-8)}`,
+                fullName: formData.get('fullName').trim(),
+                name: formData.get('fullName').trim(),
+                email: formData.get('email').trim(),
+                phone: formData.get('phone').trim(),
+                adminLevel: formData.get('adminLevel').trim(),
+                department: formData.get('department').trim(),
+                pin: pin,
+                role: role,
+                timestamp: new Date().toISOString()
+            });
+
+            if (user) {
+                alert(dict.successAlert);
+                window.location.href = 'login.html';
+            }
+        });
+    </script>
+</body>
+</html>
