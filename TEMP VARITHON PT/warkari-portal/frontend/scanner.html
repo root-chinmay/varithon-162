@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Scanner - Warkari Safety Portal</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .scanner-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .scan-area {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            padding: 40px;
+            margin-bottom: 30px;
+        }
+
+        #video {
+            width: 100%;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .manual-entry {
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 2px solid #e0e0e0;
+        }
+
+        .transaction-panel {
+            background: #f8f8f8;
+            border-radius: 8px;
+            padding: 30px;
+            margin-top: 20px;
+        }
+
+        .user-info {
+            background: linear-gradient(135deg, #d4a574 0%, #8b6f47 100%);
+            color: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .user-info .info-row {
+            display: flex;
+            justify-content: space-between;
+            margin: 10px 0;
+            font-size: 14px;
+        }
+
+        .option-button {
+            width: 100%;
+            padding: 15px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-view-docs {
+            background-color: #3498db;
+            color: white;
+        }
+
+        .btn-view-docs:hover {
+            background-color: #2980b9;
+        }
+
+        .btn-transfer {
+            background-color: #27ae60;
+            color: white;
+        }
+
+        .btn-transfer:hover {
+            background-color: #229954;
+        }
+
+        .payment-form {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+
+        .payment-form h3 {
+            color: #8b6f47;
+            margin-bottom: 15px;
+        }
+
+        .alert-item {
+            background: #e8f4f8;
+            border-left: 4px solid #3498db;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 4px;
+            font-size: 13px;
+        }
+
+        .alert-danger {
+            background: #fde8e8;
+            border-left-color: #e74c3c;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .status-active {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        .status-inactive {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Navigation Header -->
+        <header class="navbar">
+            <div class="logo-section">
+                <h1 class="logo">🚩 Warkari Safety Portal</h1>
+                <p class="tagline">Walk with Faith. Pay with Trust.</p>
+            </div>
+            <nav class="nav-links">
+                <a href="index.html" class="nav-link">Registration</a>
+                <a href="scanner.html" class="nav-link active">QR Scanner</a>
+                <a href="admin.html" class="nav-link">Admin</a>
+            </nav>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="section active">
+                <div class="section-header">
+                    <h2>QR Code Scanner</h2>
+                    <p>Scan the Warkari's wristband QR code for documents or payments</p>
+                </div>
+
+                <div class="scanner-container">
+                    <!-- Scanner Section -->
+                    <div class="scan-area" id="scannerSection">
+                        <h3 style="text-align: center; color: #8b6f47; margin-bottom: 20px;">📱 Scan QR Code</h3>
+                        <video id="video"></video>
+                        <div style="text-align: center;">
+                            <button class="btn btn-primary" onclick="startScanner()">Start Camera</button>
+                            <button class="btn btn-secondary" onclick="stopScanner()">Stop Camera</button>
+                        </div>
+
+                        <!-- Manual Entry -->
+                        <div class="manual-entry">
+                            <h4 style="color: #8b6f47; margin-bottom: 10px;">Manual QR Entry</h4>
+                            <div class="form-group">
+                                <label for="manualQRCode">Enter Registration ID:</label>
+                                <input type="text" id="manualQRCode" placeholder="WRI-XXXXXXXX-XXXXX" maxlength="20">
+                            </div>
+                            <button class="btn btn-primary" onclick="handleManualEntry()">Access Profile</button>
+                        </div>
+                    </div>
+
+                    <!-- Transaction Panel (Hidden initially) -->
+                    <div class="transaction-panel" id="transactionPanel" style="display: none;">
+                        <div class="user-info">
+                            <div class="info-row">
+                                <strong>Warkari:</strong>
+                                <span id="warkariNameDisplay"></span>
+                            </div>
+                            <div class="info-row">
+                                <strong>Registration ID:</strong>
+                                <span id="registrationIdDisplay"></span>
+                            </div>
+                            <div class="info-row">
+                                <strong>Status:</strong>
+                                <span id="statusDisplay"></span>
+                            </div>
+                            <div class="info-row">
+                                <strong>Available Balance:</strong>
+                                <span id="balanceDisplay" style="color: #ffd700; font-weight: bold;">₹0</span>
+                            </div>
+                        </div>
+
+                        <!-- PIN Verification -->
+                        <div class="payment-form" id="pinVerification">
+                            <h3>🔐 Enter Security PIN</h3>
+                            <p style="color: #666; margin-bottom: 15px; font-size: 14px;">Please enter your 4-6 digit security PIN to proceed</p>
+                            <div class="form-group">
+                                <input type="password" id="pinInput" placeholder="Enter PIN" maxlength="6" minlength="4">
+                            </div>
+                            <button class="btn btn-primary" onclick="verifyPin()">Verify PIN</button>
+                            <button class="btn btn-secondary" onclick="cancelTransaction()">Cancel</button>
+                            <div id="pinAttempts" style="color: #999; font-size: 12px; margin-top: 10px;"></div>
+                        </div>
+
+                        <!-- Action Buttons (Hidden until PIN verified) -->
+                        <div id="actionButtons" style="display: none; margin-top: 20px;">
+                            <button class="option-button btn-view-docs" onclick="viewDocuments()">📄 View Documents</button>
+                            <button class="option-button btn-transfer" onclick="initiatPayment()">💳 Transfer Money</button>
+                            <button class="btn btn-secondary" style="width: 100%; margin-top: 15px;" onclick="newTransaction()">← Back to Scanner</button>
+                        </div>
+
+                        <!-- Documents View (Hidden) -->
+                        <div id="documentsView" style="display: none; margin-top: 20px;">
+                            <h3 style="color: #8b6f47; margin-bottom: 15px;">📋 Uploaded Documents</h3>
+                            <div id="documentsList"></div>
+                            <div class="info-box" style="margin-top: 15px;">
+                                <strong>Medical Information:</strong>
+                                <p id="medicalInfo" style="margin-top: 10px;"></p>
+                            </div>
+                            <button class="btn btn-secondary" onclick="backToActions()" style="width: 100%; margin-top: 15px;">Back</button>
+                        </div>
+
+                        <!-- Payment Form (Hidden) -->
+                        <div id="paymentForm" style="display: none; margin-top: 20px;">
+                            <div class="payment-form">
+                                <h3>💰 Transfer Money</h3>
+                                <p style="color: #666; margin-bottom: 15px; font-size: 14px;">Enter the amount to transfer from Warkari's account</p>
+                                
+                                <div class="form-group">
+                                    <label for="vendorName">Vendor/Shop Name (Optional):</label>
+                                    <input type="text" id="vendorName" placeholder="Enter shop name">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="transactionAmount">Amount (₹) *</label>
+                                    <input type="number" id="transactionAmount" placeholder="Enter amount" min="1" required>
+                                    <small id="amountWarning" style="color: #e74c3c; display: none;"></small>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="description">Description:</label>
+                                    <input type="text" id="description" placeholder="e.g., Food, Medicine, etc.">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="confirmAmount">Confirm PIN to complete transaction:</label>
+                                    <input type="password" id="confirmAmount" placeholder="Enter PIN to confirm" maxlength="6" minlength="4">
+                                </div>
+
+                                <div id="dailyLimitInfo" style="background: #fffbea; border-left: 4px solid #f39c12; padding: 12px; border-radius: 4px; margin-bottom: 15px; font-size: 13px;">
+                                    <strong>Daily Limit:</strong> <span id="dailyLimitDisplay">₹0</span>
+                                </div>
+
+                                <button class="btn btn-success" onclick="completePayment()" style="width: 100%; margin-bottom: 10px;">Complete Transfer</button>
+                                <button class="btn btn-secondary" onclick="backToActions()" style="width: 100%;">Cancel</button>
+                            </div>
+                        </div>
+
+                        <!-- Transaction Success -->
+                        <div id="successView" style="display: none; text-align: center; margin-top: 20px;">
+                            <div style="font-size: 50px; margin-bottom: 15px;">✅</div>
+                            <h3 style="color: #27ae60; margin-bottom: 10px;">Transaction Successful</h3>
+                            <div class="alert-item" style="background: #d4edda; border-left-color: #27ae60; margin-bottom: 15px;">
+                                <strong>Amount Transferred:</strong> ₹<span id="successAmount">0</span>
+                            </div>
+                            <div class="alert-item">
+                                <strong>Remaining Balance:</strong> ₹<span id="remainingBalance">0</span>
+                            </div>
+                            <p style="color: #666; margin-top: 15px; font-size: 14px;">An SMS confirmation has been sent to the family mobile number</p>
+                            <button class="btn btn-primary" onclick="newTransaction()" style="width: 100%; margin-top: 20px;">New Transaction</button>
+                        </div>
+
+                        <!-- Security Alerts -->
+                        <div id="alertsSection" style="display: none; margin-top: 20px;">
+                            <h3 style="color: #e74c3c; margin-bottom: 15px;">⚠️ Security Alerts</h3>
+                            <div id="alertsList"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Warkari Safety Portal | Walk with Faith. Pay with Trust. 🚩</p>
+        </footer>
+    </div>
+
+    <!-- Payment Confirmation Modal -->
+    <div id="paymentConfirmationModal" class="modal-overlay" style="display: none;">
+        <div class="modal-dialog" style="max-width: 450px;">
+            <div class="modal-header">
+                <h3>Confirm Payment</h3>
+                <button type="button" class="modal-close" onclick="closePaymentModal()">✕</button>
+            </div>
+            <div class="modal-body">
+                <div style="background: #e8f4f8; border-left: 4px solid #3498db; padding: 15px; border-radius: 6px; margin-bottom: 20px;">
+                    <p style="color: #2c3e50; font-size: 13px; margin-bottom: 8px;"><strong>Transaction Summary</strong></p>
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px;">
+                        <span style="color: #666; font-size: 14px;">Amount to Transfer:</span>
+                        <span style="font-size: 20px; font-weight: 700; color: #27ae60;">₹<span id="confirmPaymentAmount">0</span></span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-top: 8px; font-size: 13px; color: #666;">
+                        <span>Vendor:</span>
+                        <span id="confirmPaymentVendor">-</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label style="font-weight: 600; color: #2c3e50; display: block; margin-bottom: 8px;">🔐 Enter PIN to Confirm</label>
+                    <input type="password" id="paymentConfirmPin" placeholder="Enter 4-6 digit PIN" maxlength="6" class="form-control" style="width: 100%; padding: 12px; border: 2px solid #e0e0e0; border-radius: 6px; font-size: 14px;">
+                    <small style="display: block; margin-top: 6px; color: #999; font-size: 12px;">For security, please confirm with your registered PIN</small>
+                </div>
+
+                <div id="paymentConfirmError" style="background: #fee; border: 1px solid #e74c3c; color: #e74c3c; padding: 12px 15px; border-radius: 6px; margin-bottom: 15px; font-size: 13px; display: none;"></div>
+
+                <div style="background: #fffbea; border-left: 4px solid #f39c12; padding: 12px 15px; border-radius: 6px; font-size: 12px; color: #856404;">
+                    <strong>⚠️ Security Tip:</strong> Your PIN is for verification only. Merchants cannot see or store it.
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" onclick="closePaymentModal()">Cancel Payment</button>
+                <button type="button" class="btn btn-success" onclick="confirmPaymentWithPin()">Confirm Payment</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment Success Modal -->
+    <div id="paymentSuccessModal" class="modal-overlay" style="display: none;">
+        <div class="modal-dialog" style="max-width: 400px; text-align: center;">
+            <div class="modal-body">
+                <div style="font-size: 60px; margin-bottom: 20px; animation: bounce 0.6s;">✅</div>
+                <h3 style="color: #27ae60; margin-bottom: 15px; font-size: 20px;">Payment Successful!</h3>
+                <div style="background: #d4edda; border: 1px solid #27ae60; padding: 15px; border-radius: 6px; margin-bottom: 20px; font-size: 14px;">
+                    <div style="margin-bottom: 10px;">
+                        <span style="color: #666;">Amount Transferred:</span>
+                        <span style="font-weight: 700; color: #27ae60; font-size: 18px;">₹<span id="successPaymentAmount">0</span></span>
+                    </div>
+                    <div style="margin-bottom: 10px; font-size: 13px; color: #666;">
+                        <span>Transaction ID: </span>
+                        <span id="transactionId" style="font-family: monospace; font-weight: 600;">TXN-0000000</span>
+                    </div>
+                    <div style="font-size: 13px; color: #666;">
+                        <span>Time: </span>
+                        <span id="transactionTime">-</span>
+                    </div>
+                </div>
+                <p style="color: #666; font-size: 13px; margin-bottom: 20px;">
+                    A confirmation SMS has been sent to the registered family mobile number. Your transaction has been logged.
+                </p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" onclick="closePaymentSuccessModal(); newTransaction();" style="width: 100%;">New Transaction</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Styles (add to styles.css if not present) -->
+    <style>
+        @keyframes bounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+    </style>
+
+    <!-- Scripts -->
+    <script src="access-control.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jsQR/1.4.0/jsQR.js"></script>
+    <script src="scanner-script.js"></script>
+</body>
+</html>

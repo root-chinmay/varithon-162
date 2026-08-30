@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Warkari Safety Portal - Registration</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Navigation Header -->
+        <header class="navbar">
+            <div class="logo-section">
+                <h1 class="logo">🚩 Warkari Safety Portal</h1>
+                <p class="tagline">Walk with Faith. Pay with Trust.</p>
+            </div>
+            <nav class="nav-links">
+                <a href="#" class="nav-link active" data-section="registration">Registration</a>
+                <a href="scanner.html" class="nav-link">QR Scanner</a>
+                <a href="admin.html" class="nav-link">Admin</a>
+            </nav>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Registration Section -->
+            <section id="registration" class="section active">
+                <div class="section-header">
+                    <h2>Warkari Registration & Setup</h2>
+                    <p>Register your family member for a safe and secure Wari journey</p>
+                </div>
+
+                <div class="form-container">
+                    <form id="registrationForm" enctype="multipart/form-data">
+                        <!-- Step 1: Family & Warkari Information -->
+                        <div class="form-step" id="step1">
+                            <div class="step-header">
+                                <h3>Step 1: Personal Information</h3>
+                                <p>Enter Warkari and family details</p>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="warkariName">Warkari Name *</label>
+                                <input type="text" id="warkariName" name="warkariName" required placeholder="Enter full name">
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="warkariAge">Age *</label>
+                                    <input type="number" id="warkariAge" name="warkariAge" required placeholder="Age">
+                                </div>
+                                <div class="form-group">
+                                    <label for="warkariGender">Gender *</label>
+                                    <select id="warkariGender" name="warkariGender" required>
+                                        <option value="">Select Gender</option>
+                                        <option value="Male">Male</option>
+                                        <option value="Female">Female</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="warkariPhone">Warkari Mobile Number *</label>
+                                <input type="tel" id="warkariPhone" name="warkariPhone" required placeholder="10-digit phone number">
+                            </div>
+
+                            <div class="divider">Family Information</div>
+
+                            <div class="form-group">
+                                <label for="familyName">Family Contact Name *</label>
+                                <input type="text" id="familyName" name="familyName" required placeholder="Parent/Guardian name">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="familyPhone">Family Primary Mobile Number *</label>
+                                <input type="tel" id="familyPhone" name="familyPhone" required placeholder="10-digit phone number">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="familyAlternatePhone">Family Alternate Mobile Number</label>
+                                <input type="tel" id="familyAlternatePhone" name="familyAlternatePhone" placeholder="Alternate contact number">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="familyEmail">Family Email *</label>
+                                <input type="email" id="familyEmail" name="familyEmail" required placeholder="email@example.com">
+                            </div>
+
+                            <button type="button" class="btn btn-primary" onclick="nextStep(1)">Next: Upload Documents</button>
+                        </div>
+
+                        <!-- Step 2: Document Upload -->
+                        <div class="form-step" id="step2" style="display:none;">
+                            <div class="step-header">
+                                <h3>Step 2: Document Upload</h3>
+                                <p>Upload important documents and medical information</p>
+                            </div>
+
+                            <div class="document-upload-grid">
+                                <div class="upload-card">
+                                    <div class="upload-icon">📋</div>
+                                    <h4>ID Proof</h4>
+                                    <input type="file" id="idProof" name="idProof" accept=".pdf,.jpg,.jpeg,.png" required>
+                                    <small>Aadhaar, PAN, DL, or Passport</small>
+                                </div>
+
+                                <div class="upload-card">
+                                    <div class="upload-icon">🏥</div>
+                                    <h4>Medical Details</h4>
+                                    <input type="file" id="medicalDetails" name="medicalDetails" accept=".pdf,.jpg,.jpeg,.png" required>
+                                    <small>Blood type, allergies, medications</small>
+                                </div>
+
+                                <div class="upload-card">
+                                    <div class="upload-icon">✅</div>
+                                    <h4>Additional Document</h4>
+                                    <input type="file" id="additionalDoc" name="additionalDoc" accept=".pdf,.jpg,.jpeg,.png">
+                                    <small>Insurance, emergency contact info</small>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="medicalConditions">Any Medical Conditions or Allergies? *</label>
+                                <textarea id="medicalConditions" name="medicalConditions" rows="4" placeholder="List any health conditions, medications, or allergies..." required></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="emergencyContact">Emergency Contact Name & Relation *</label>
+                                <input type="text" id="emergencyContact" name="emergencyContact" required placeholder="Name and relation, e.g., Father/Mother/Brother">
+                            </div>
+
+                            <div class="button-group">
+                                <button type="button" class="btn btn-secondary" onclick="previousStep(2)">Back</button>
+                                <button type="button" class="btn btn-primary" onclick="nextStep(2)">Next: Fund Management</button>
+                            </div>
+                        </div>
+
+                        <!-- Step 3: Fund Management -->
+                        <div class="form-step" id="step3" style="display:none;">
+                            <div class="step-header">
+                                <h3>Step 3: Fund Management</h3>
+                                <p>Credit funds and set spending limits</p>
+                            </div>
+
+                            <div class="info-box">
+                                <strong>ℹ️ Important:</strong> The amount you credit here will be available for the entire Wari journey. You can set daily limits to ensure responsible spending.
+                            </div>
+
+                            <div class="form-group">
+                                <label for="totalAmount">Total Amount for Wari (₹) *</label>
+                                <input type="number" id="totalAmount" name="totalAmount" required placeholder="Enter amount in rupees" min="100">
+                                <small>This is the total budget for the entire Wari</small>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="dailyLimit">Daily Spending Limit (₹) *</label>
+                                <input type="number" id="dailyLimit" name="dailyLimit" required placeholder="Daily budget limit" min="50">
+                                <small>Warkari cannot spend more than this per day</small>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="transactionPin">Transaction Security PIN (4-6 digits) *</label>
+                                <input type="password" id="transactionPin" name="transactionPin" required placeholder="Set a secure PIN" maxlength="6" minlength="4">
+                                <small>Warkari will use this PIN for all transactions</small>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="confirmPin">Confirm PIN *</label>
+                                <input type="password" id="confirmPin" name="confirmPin" required placeholder="Re-enter PIN" maxlength="6" minlength="4">
+                            </div>
+
+                            <div class="form-group">
+                                <label>
+                                    <input type="checkbox" id="confirmFunds" name="confirmFunds" required>
+                                    I confirm that ₹<span id="confirmAmount">0</span> will be credited for this Wari
+                                </label>
+                            </div>
+
+                            <div class="button-group">
+                                <button type="button" class="btn btn-secondary" onclick="previousStep(3)">Back</button>
+                                <button type="button" class="btn btn-primary" onclick="nextStep(3)">Next: Face Verification</button>
+                            </div>
+                        </div>
+
+                        <!-- Step 4: Face Verification -->
+                        <div class="form-step" id="step4" style="display:none;">
+                            <div class="step-header">
+                                <h3>Step 4: Face Verification</h3>
+                                <p>Capture Warkari's face for identity verification</p>
+                            </div>
+
+                            <div class="info-box">
+                                <strong>⚠️ Important:</strong> A clear photo of the Warkari's face is required. This will be used for verification when they receive the wristband.
+                            </div>
+
+                            <div class="camera-section">
+                                <div id="cameraContainer" class="camera-container">
+                                    <video id="cameraFeed" autoplay playsinline></video>
+                                    <canvas id="captureCanvas" style="display:none;"></canvas>
+                                </div>
+
+                                <div class="camera-controls">
+                                    <button type="button" class="btn btn-secondary" onclick="startCamera()">📷 Start Camera</button>
+                                    <button type="button" class="btn btn-success" id="captureBtn" onclick="capturePhoto()" disabled>📸 Capture Photo</button>
+                                </div>
+
+                                <div id="capturedImage" class="captured-image" onclick="resetCapture()" style="display:none;">
+                                    <img id="previewImage" src="" alt="Captured face">
+                                    <small>Click image to retake</small>
+                                </div>
+                            </div>
+
+                            <input type="hidden" id="facePhotoData" name="facePhotoData">
+
+                            <div class="button-group">
+                                <button type="button" class="btn btn-secondary" onclick="previousStep(4)">Back</button>
+                                <button type="button" class="btn btn-primary" onclick="nextStep(4)">Next: Review & Submit</button>
+                            </div>
+                        </div>
+
+                        <!-- Step 5: Review & Submit -->
+                        <div class="form-step" id="step5" style="display:none;">
+                            <div class="step-header">
+                                <h3>Step 5: Review & Submit</h3>
+                                <p>Review all information before generating QR code</p>
+                            </div>
+
+                            <div class="review-section">
+                                <div class="review-card">
+                                    <h4>👤 Warkari Information</h4>
+                                    <div class="review-item">
+                                        <span>Name:</span>
+                                        <strong id="reviewName"></strong>
+                                    </div>
+                                    <div class="review-item">
+                                        <span>Age:</span>
+                                        <strong id="reviewAge"></strong>
+                                    </div>
+                                    <div class="review-item">
+                                        <span>Phone:</span>
+                                        <strong id="reviewPhone"></strong>
+                                    </div>
+                                </div>
+
+                                <div class="review-card">
+                                    <h4>👨‍👩‍👧 Family Information</h4>
+                                    <div class="review-item">
+                                        <span>Family Contact:</span>
+                                        <strong id="reviewFamily"></strong>
+                                    </div>
+                                    <div class="review-item">
+                                        <span>Primary Phone:</span>
+                                        <strong id="reviewFamilyPhone"></strong>
+                                    </div>
+                                    <div class="review-item">
+                                        <span>Email:</span>
+                                        <strong id="reviewEmail"></strong>
+                                    </div>
+                                </div>
+
+                                <div class="review-card">
+                                    <h4>💰 Fund Details</h4>
+                                    <div class="review-item">
+                                        <span>Total Amount:</span>
+                                        <strong>₹<span id="reviewAmount"></span></strong>
+                                    </div>
+                                    <div class="review-item">
+                                        <span>Daily Limit:</span>
+                                        <strong>₹<span id="reviewDaily"></span></strong>
+                                    </div>
+                                </div>
+
+                                <div class="review-card">
+                                    <h4>📄 Documents Uploaded</h4>
+                                    <ul id="uploadedDocsList"></ul>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label>
+                                    <input type="checkbox" id="confirmAll" required>
+                                    I confirm all the information is correct and authorize the generation of QR code
+                                </label>
+                            </div>
+
+                            <div class="button-group">
+                                <button type="button" class="btn btn-secondary" onclick="previousStep(5)">Back</button>
+                                <button type="submit" class="btn btn-success btn-large">Generate QR Code & Complete Registration</button>
+                            </div>
+                        </div>
+                    </form>
+
+                    <!-- Registration Success Modal -->
+                    <div id="successModal" class="modal" style="display:none;">
+                        <div class="modal-content success-modal">
+                            <div class="success-icon">✅</div>
+                            <h2>Registration Successful!</h2>
+                            <p>Your Warkari has been successfully registered in the system.</p>
+                            
+                            <div class="qr-section">
+                                <h3>Wristband QR Code</h3>
+                                <p>This QR code will be printed on the wristband:</p>
+                                <div id="qrCodeContainer" class="qr-container"></div>
+                                <button type="button" class="btn btn-secondary" onclick="downloadQRCode()">📥 Download QR Code</button>
+                                <button type="button" class="btn btn-secondary" onclick="printQRCode()">🖨️ Print QR Code</button>
+                            </div>
+
+                            <div class="qr-details">
+                                <h4>Registration ID: <strong id="regId"></strong></h4>
+                                <small>Save this ID for future reference</small>
+                            </div>
+
+                            <div class="info-box">
+                                <strong>Next Steps:</strong>
+                                <ul>
+                                    <li>The Warkari will receive a physical wristband with this QR code</li>
+                                    <li>A face verification will be done at the wristband distribution center</li>
+                                    <li>Transaction alerts will be sent to: <span id="alertPhone"></span></li>
+                                </ul>
+                            </div>
+
+                            <button type="button" class="btn btn-primary btn-large" onclick="newRegistration()">Register Another Warkari</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Warkari Safety Portal | Walk with Faith. Pay with Trust. 🚩</p>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="access-control.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

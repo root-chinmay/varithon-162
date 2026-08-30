@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Family Dashboard - Warkari Safety Portal</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .family-dashboard {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #d4a574 0%, #8b6f47 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(212, 165, 116, 0.3);
+        }
+
+        .stat-card .number {
+            font-size: 32px;
+            font-weight: 700;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .stat-card .label {
+            font-size: 14px;
+            opacity: 0.95;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #2c3e50;
+            margin: 25px 0 15px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .alerts-container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .alert-item {
+            padding: 15px 20px;
+            border-left: 4px solid #3498db;
+            background: #ecf0f1;
+            margin-bottom: 10px;
+            border-radius: 6px;
+        }
+
+        .alert-item.warning {
+            border-left-color: #f39c12;
+            background: #fffbea;
+        }
+
+        .alert-item.success {
+            border-left-color: #27ae60;
+            background: #d4edda;
+        }
+
+        .alert-item.danger {
+            border-left-color: #e74c3c;
+            background: #f8d7da;
+        }
+
+        .alert-time {
+            font-size: 12px;
+            color: #999;
+            margin-top: 5px;
+        }
+
+        .warkari-list {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .warkari-item {
+            padding: 15px 20px;
+            border-bottom: 1px solid #e0e0e0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .warkari-info {
+            flex: 1;
+        }
+
+        .warkari-name {
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+
+        .warkari-status {
+            font-size: 13px;
+            color: #999;
+        }
+
+        .warkari-balance {
+            text-align: right;
+            font-weight: 700;
+            color: #27ae60;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 8px;
+            margin-top: 15px;
+        }
+
+        .btn {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 13px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #d4a574 0%, #8b6f47 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(212, 165, 116, 0.4);
+        }
+
+        .btn-secondary {
+            background: #e0e0e0;
+            color: #333;
+        }
+
+        .btn-secondary:hover {
+            background: #ccc;
+        }
+
+        .spending-limit-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+
+        .spending-limit-card h4 {
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+
+        .daily-limit-input {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .daily-limit-input input {
+            flex: 1;
+            padding: 10px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .daily-limit-input input:focus {
+            outline: none;
+            border-color: #d4a574;
+        }
+
+        @media (max-width: 768px) {
+            .stat-cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .warkari-item {
+                flex-direction: column;
+                text-align: left;
+            }
+
+            .warkari-balance {
+                text-align: left;
+                margin-top: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+        <!-- Header -->
+        <header class="header">
+                <div style="display: flex; justify-content: space-between; align-items: flex-start; width: 100%;">
+                    <h1 data-i18n="headerTitle" style="margin: 0; font-size: 24px;">
+                        👨‍👩‍👧 Family Dashboard
+                    </h1>
+                    <div style="display: flex; flex-direction: column; gap: 8px; align-items: flex-end;">
+                        <div style="display: flex; gap: 10px; align-items: center;">
+                            <span id="familyStatus" style="font-size: 14px; color: #666;"></span>
+                            <button onclick="logout()" class="btn btn-secondary" data-i18n="logout" style="padding: 8px 15px; font-size: 12px;">Logout</button>
+                        </div>
+                        <select id="languageSelector" onchange="changeLanguage(this.value)" class="daily-limit-input-select" style="padding: 6px 10px; font-size: 12px; width: auto; border: 2px solid #e0e0e0; border-radius: 6px;">
+                            <option value="en">English</option>
+                            <option value="mr">मराठी</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="container">
+            <!-- Stats -->
+            <div class="stat-cards">
+                <div class="stat-card">
+                    <span class="number" id="totalWarkaris">0</span>
+                    <span class="label" data-i18n="statRegisteredWarkaris">Registered Warkaris</span>
+                </div>
+                <div class="stat-card">
+                    <span class="number" id="totalCredit">₹0</span>
+                    <span class="label" data-i18n="statTotalCredits">Total Credits</span>
+                </div>
+                <div class="stat-card">
+                    <span class="number" id="totalSpent">₹0</span>
+                    <span class="label" data-i18n="statTotalSpent">Total Spent</span>
+                </div>
+                <div class="stat-card">
+                    <span class="number" id="activeAlerts">0</span>
+                    <span class="label" data-i18n="statRecentAlerts">Recent Alerts</span>
+                </div>
+            </div>
+
+            <!-- Spending Limits -->
+            <div class="spending-limit-card">
+                <h4 data-i18n="spendingLimitTitle">⚙️ Daily Spending Limits</h4>
+                <div style="background: #f8f9fa; padding: 15px; border-radius: 6px; margin-bottom: 15px;">
+                    <p style="font-size: 13px; color: #666; margin-bottom: 10px;" data-i18n="spendingLimitDesc">Set daily spending limits for your Warkaris to control expenses:</p>
+                    <div class="daily-limit-input">
+                        <input type="number" id="dailyLimit" placeholder="Enter daily limit in ₹" data-i18n-placeholder="placeholderDailyLimit" min="100" max="50000" value="5000">
+                        <button class="btn btn-primary" onclick="updateDailyLimit()" data-i18n="updateLimitBtn">Update Limit</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Alerts -->
+            <div>
+                <h2 class="section-title" data-i18n="recentAlertsTitle">🔔 Recent Transaction Alerts</h2>
+                <div class="alerts-container" id="alertsList">
+                    <div style="padding: 20px; text-align: center; color: #999;">
+                        <p data-i18n="noRecentAlerts">No recent alerts</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Registered Warkaris -->
+            <div>
+                <h2 class="section-title" data-i18n="registeredWarkarisTitle">👥 Your Registered Warkaris</h2>
+                <div class="warkari-list" id="warkariList">
+                    <div style="padding: 20px; text-align: center; color: #999;">
+                        <p data-i18n="noWarkarisRegistered">No Warkaris registered yet</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Add Warkari Button -->
+            <div class="btn-group" style="margin-top: 30px;">
+                <button class="btn btn-primary" onclick="window.location.href='index.html'" style="flex: 1; padding: 15px;" data-i18n="addNewWarkari">
+                    + Add New Warkari
+                </button>
+                <button class="btn btn-secondary" onclick="refreshData()" style="flex: 1; padding: 15px;" data-i18n="refreshDataBtn">
+                    🔄 Refresh Data
+                </button>
+            </div>
+        </main>
+
+        </main>
+
+        <!-- Family Document Management Modal -->
+        <div id="familyDocsModal" class="doc-modal-overlay" style="display: none;">
+            <div class="doc-modal-container" style="max-width: 750px;">
+                <div class="doc-modal-header">
+                    <h3 id="familyDocModalTitle">📄 Manage Warkari Documents</h3>
+                    <button type="button" class="doc-modal-close-btn" onclick="closeFamilyDocsModal()">✕</button>
+                </div>
+                <div class="doc-modal-body" style="background: #ffffff; flex-direction: column; align-items: stretch; justify-content: flex-start; padding: 24px; gap: 20px;">
+                    <div>
+                        <h4 style="margin: 0 0 6px 0; color: #2c3e50;" data-i18n="currentDocsTitle">📁 Attached Documents</h4>
+                        <p style="margin: 0 0 12px 0; font-size: 13px; color: #64748b;" data-i18n="currentDocsDesc">Documents uploaded for this Warkari can be opened, downloaded, or updated.</p>
+                        <div id="familyWarkariDocsList" class="doc-cards-list"></div>
+                    </div>
+
+                    <!-- Upload / Update Form -->
+                    <div style="background: #f8fafc; border: 1.5px dashed #cbd5e1; border-radius: 12px; padding: 18px;">
+                        <h4 style="margin: 0 0 10px 0; color: #8b6f47;" data-i18n="uploadNewDocTitle">⬆️ Upload / Replace Document from PC</h4>
+                        <form id="familyDocUploadForm" onsubmit="handleFamilyDocUpload(event)" style="display: flex; flex-direction: column; gap: 12px;">
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                                <div>
+                                    <label style="font-size: 12px; font-weight: 600; color: #475569; display: block; margin-bottom: 4px;" data-i18n="selectDocType">Document Type</label>
+                                    <select id="familyDocTypeSelect" required style="width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 13px;">
+                                        <option value="idProof" data-i18n="idProofOption">📋 ID Proof (Aadhaar / PAN / DL)</option>
+                                        <option value="medicalDetails" data-i18n="medicalOption">🏥 Medical Report / Prescriptions</option>
+                                        <option value="additionalDoc" data-i18n="insuranceOption">📄 Additional Document / Insurance</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label style="font-size: 12px; font-weight: 600; color: #475569; display: block; margin-bottom: 4px;" data-i18n="chooseFile">Choose File (PDF/Image)</label>
+                                    <input type="file" id="familyDocFileInput" accept=".pdf,.jpg,.jpeg,.png" required style="width: 100%; padding: 7px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 12px; background: white;">
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary" style="padding: 10px 18px; font-size: 13px; margin-top: 4px;" data-i18n="saveDocBtn">
+                                💾 Upload & Attach to Warkari
+                            </button>
+                        </form>
+                    </div>
+                </div>
+                <div class="doc-modal-footer">
+                    <span id="familyDocModalMeta" style="font-size: 12px; color: #64748b;">-</span>
+                    <button type="button" class="btn btn-secondary" onclick="closeFamilyDocsModal()" data-i18n="closeBtn">Close</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Document Viewer Modal -->
+        <div id="documentViewerModal" class="doc-modal-overlay" style="display: none;">
+            <div class="doc-modal-container">
+                <div class="doc-modal-header">
+                    <h3 id="docModalTitle">📄 Document Viewer</h3>
+                    <div class="doc-modal-header-actions">
+                        <button type="button" class="doc-btn doc-btn-download" id="docModalNewTabBtn" onclick="openDocInNewTab()">↗ Open in New Tab</button>
+                        <button type="button" class="doc-btn doc-btn-download" id="docModalDownloadBtn" onclick="downloadCurrentDoc()">⬇ Download</button>
+                        <button type="button" class="doc-modal-close-btn" onclick="closeDocViewerModal()">✕</button>
+                    </div>
+                </div>
+                <div class="doc-modal-body" id="docModalBody"></div>
+                <div class="doc-modal-footer">
+                    <span id="docModalMeta" style="font-size: 12px; color: #64748b;">-</span>
+                    <button type="button" class="btn btn-secondary" style="padding: 8px 16px; font-size: 12px;" onclick="closeDocViewerModal()">Close</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p data-i18n="footerText">Warkari Safety Portal | Family Dashboard | Walk with Faith. Pay with Trust. 🚩</p>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="access-control.js"></script>
+    <script>
+        // ============ FAMILY DASHBOARD ============
+
+        const familyState = {
+            familyId: null,
+            familyName: null,
+            warkaris: [],
+            alerts: [],
+            dailyLimit: 5000,
+            activeWarkariForDocs: null,
+            currentViewingDoc: null
+        };
+
+        // ---------- Language / i18n ----------
+        const translations = {
+            en: {
+                headerTitle: '👨‍👩‍👧 Family Dashboard',
+                logout: 'Logout',
+                statRegisteredWarkaris: 'Registered Warkaris',
+                statTotalCredits: 'Total Credits',
+                statTotalSpent: 'Total Spent',
+                statRecentAlerts: 'Recent Alerts',
+                spendingLimitTitle: '⚙️ Daily Spending Limits',
+                spendingLimitDesc: 'Set daily spending limits for your Warkaris to control expenses:',
+                placeholderDailyLimit: 'Enter daily limit in ₹',
+                updateLimitBtn: 'Update Limit',
+                recentAlertsTitle: '🔔 Recent Transaction Alerts',
+                noRecentAlerts: 'No recent alerts',
+                registeredWarkarisTitle: '👥 Your Registered Warkaris',
+                noWarkarisRegistered: 'No Warkaris registered yet',
+                addNewWarkari: '+ Add New Warkari',
+                refreshDataBtn: '🔄 Refresh Data',
+                footerText: 'Warkari Safety Portal | Family Dashboard | Walk with Faith. Pay with Trust. 🚩',
+                defaultWarkariName: 'Warkari',
+                defaultFamilyName: 'Family',
+                madePayment: 'made a payment',
+                vendorLabel: 'Vendor:',
+                unknownVendor: 'Unknown',
+                remainingLabel: 'Remaining:',
+                registeredLabel: 'Registered:',
+                transactionsSuffix: ' transactions',
+                invalidLimitAlert: 'Please enter a valid limit between ₹100 and ₹50,000',
+                limitUpdatedAlert: '✓ Daily limit updated to ₹',
+                limitUpdatedSuffix: '',
+                dataRefreshedAlert: '✓ Data refreshed',
+                manageDocsBtn: '📄 Documents',
+                currentDocsTitle: '📁 Attached Documents',
+                currentDocsDesc: 'Documents uploaded for this Warkari can be opened, downloaded, or updated.',
+                uploadNewDocTitle: '⬆️ Upload / Replace Document from PC',
+                selectDocType: 'Document Type',
+                idProofOption: '📋 ID Proof (Aadhaar / PAN / DL)',
+                medicalOption: '🏥 Medical Report / Prescriptions',
+                insuranceOption: '📄 Additional Document / Insurance',
+                chooseFile: 'Choose File (PDF/Image)',
+                saveDocBtn: '💾 Upload & Attach to Warkari',
+                closeBtn: 'Close',
+                noDocsUploaded: 'No documents uploaded yet for this Warkari.'
+            },
+            mr: {
+                headerTitle: '👨‍👩‍👧 कुटुंब डॅशबोर्ड',
+                logout: 'लॉगआउट',
+                statRegisteredWarkaris: 'नोंदणीकृत वारकरी',
+                statTotalCredits: 'एकूण क्रेडिट',
+                statTotalSpent: 'एकूण खर्च',
+                statRecentAlerts: 'अलीकडील सूचना',
+                spendingLimitTitle: '⚙️ दैनंदिन खर्च मर्यादा',
+                spendingLimitDesc: 'खर्च नियंत्रित करण्यासाठी आपल्या वारकऱ्यांसाठी दैनंदिन खर्च मर्यादा सेट करा:',
+                placeholderDailyLimit: '₹ मध्ये दैनंदिन मर्यादा प्रविष्ट करा',
+                updateLimitBtn: 'मर्यादा अद्यतनित करा',
+                recentAlertsTitle: '🔔 अलीकडील व्यवहार सूचना',
+                noRecentAlerts: 'कोणत्याही अलीकडील सूचना नाहीत',
+                registeredWarkarisTitle: '👥 आपले नोंदणीकृत वारकरी',
+                noWarkarisRegistered: 'अद्याप कोणतेही वारकरी नोंदणीकृत नाहीत',
+                addNewWarkari: '+ नवीन वारकरी जोडा',
+                refreshDataBtn: '🔄 माहिती रिफ्रेश करा',
+                footerText: 'वारकरी सुरक्षा पोर्टल | कुटुंब डॅशबोर्ड | श्रद्धेने चाला. विश्वासाने पैसे द्या. 🚩',
+                defaultWarkariName: 'वारकरी',
+                defaultFamilyName: 'कुटुंब',
+                madePayment: 'यांनी पेमेंट केले',
+                vendorLabel: 'विक्रेता:',
+                unknownVendor: 'अज्ञात',
+                remainingLabel: 'शिल्लक:',
+                registeredLabel: 'नोंदणी:',
+                transactionsSuffix: ' व्यवहार',
+                invalidLimitAlert: 'कृपया ₹100 ते ₹50,000 दरम्यान वैध मर्यादा प्रविष्ट करा',
+                limitUpdatedAlert: '✓ दैनंदिन मर्यादा ₹',
+                limitUpdatedSuffix: ' वर अद्यतनित केली',
+                dataRefreshedAlert: '✓ माहिती रिफ्रेश केली',
+                manageDocsBtn: '📄 कागदपत्रे',
+                currentDocsTitle: '📁 जोडलेली कागदपत्रे',
+                currentDocsDesc: 'या वारकऱ्यासाठी अपलोड केलेली कागदपत्रे उघडता, डाउनलोड करता किंवा अद्यतनित करता येतील.',
+                uploadNewDocTitle: '⬆️ पीसीवरून नवीन कागदपत्र अपलोड / बदला',
+                selectDocType: 'कागदपत्राचा प्रकार',
+                idProofOption: '📋 ओळख पुरावा (आधार / पॅन / डीएल)',
+                medicalOption: '🏥 वैद्यकीय अहवाल / औषधोपचार माहिती',
+                insuranceOption: '📄 अतिरिक्त कागदपत्र / विमा',
+                chooseFile: 'फाईल निवडा (पीडीएफ/इमेज)',
+                saveDocBtn: '💾 वारकऱ्याशी जोडा आणि अपलोड करा',
+                closeBtn: 'बंद करा',
+                noDocsUploaded: 'या वारकऱ्यासाठी अद्याप कोणतीही कागदपत्रे अपलोड केलेली नाहीत.'
+            }
+        };
+
+        let currentLang = localStorage.getItem('warkariLang') || 'en';
+
+        function T(key) {
+            return (translations[currentLang] && translations[currentLang][key])
+                || translations.en[key]
+                || key;
+        }
+
+        function applyLanguage() {
+            document.getElementById('languageSelector').value = currentLang;
+            document.documentElement.lang = currentLang;
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                el.textContent = T(el.getAttribute('data-i18n'));
+            });
+
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                el.placeholder = T(el.getAttribute('data-i18n-placeholder'));
+            });
+
+            displayAlerts();
+            displayWarkaris();
+            updateFamilyStatus();
+        }
+
+        function changeLanguage(lang) {
+            currentLang = lang;
+            localStorage.setItem('warkariLang', lang);
+            applyLanguage();
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            loadFamilyData();
+            displayStats();
+            applyLanguage();
+            updateFamilyStatus();
+        });
+
+        function loadFamilyData() {
+            familyState.familyId = sessionStorage.getItem('userId');
+            familyState.familyName = sessionStorage.getItem('userName');
+            const sessionPhone = sessionStorage.getItem('userPhone'); // if saved during login
+
+            const stored = localStorage.getItem('warkariUsers') || '[]';
+            const allUsers = JSON.parse(stored);
+            const familyUsers = JSON.parse(localStorage.getItem('familyUsers') || '[]');
+            const currentFamily = familyUsers.find(u => {
+                const values = [u.id, u.phone, u.email, u.mobile, u.userId];
+                return values.some(value => String(value || '').trim() === String(familyState.familyId || '').trim());
+            }) || null;
+
+            let familyPhone = currentFamily ? (currentFamily.phone || currentFamily.mobile) : (sessionPhone || familyState.familyId);
+            const possibleWarkariRegId = familyState.familyId && familyState.familyId.startsWith('FAM-') ? familyState.familyId.substring(4) : null;
+
+            familyState.warkaris = allUsers.filter(u => {
+                const matchesFamilyId = (u.familyId === familyState.familyId) || (currentFamily && u.familyId === currentFamily.id);
+                const matchesPhone = String(u.familyPhone || '').trim() === String(familyPhone || '').trim() || 
+                                     String(u.familyPhone || '').trim() === String(familyState.familyId || '').trim();
+                const matchesSynthesizedId = possibleWarkariRegId && (u.registrationId === possibleWarkariRegId || u.id === possibleWarkariRegId);
+                
+                return matchesFamilyId || matchesPhone || matchesSynthesizedId;
+            });
+
+            const alerts = localStorage.getItem('securityAlerts') || '[]';
+            familyState.alerts = JSON.parse(alerts).filter(alert => {
+                const matchesFamilyId = (alert.familyId === familyState.familyId) || (currentFamily && alert.familyId === currentFamily.id);
+                const matchesPhone = String(alert.familyPhone || '').trim() === String(familyPhone || '').trim() || 
+                                     String(alert.familyPhone || '').trim() === String(familyState.familyId || '').trim();
+                const matchesSynthesizedId = possibleWarkariRegId && alert.registrationId === possibleWarkariRegId;
+                
+                return matchesFamilyId || matchesPhone || matchesSynthesizedId;
+            });
+        }
+
+        function displayStats() {
+            document.getElementById('totalWarkaris').textContent = familyState.warkaris.length;
+
+            const totalCredit = familyState.warkaris.reduce((sum, w) => sum + (Number(w.totalAmount) || 0), 0);
+            document.getElementById('totalCredit').textContent = '₹' + Math.round(totalCredit).toLocaleString('en-IN');
+
+            let totalSpent = 0;
+            familyState.warkaris.forEach(w => {
+                if (w.transactions) {
+                    totalSpent += w.transactions.reduce((sum, t) => sum + (Number(t.amount) || 0), 0);
+                }
+            });
+            document.getElementById('totalSpent').textContent = '₹' + Math.round(totalSpent).toLocaleString('en-IN');
+
+            document.getElementById('activeAlerts').textContent = familyState.alerts.length;
+        }
+
+        function displayAlerts() {
+            const alertsList = document.getElementById('alertsList');
+
+            if (familyState.alerts.length === 0) {
+                alertsList.innerHTML = `<div style="padding: 20px; text-align: center; color: #999;"><p>${T('noRecentAlerts')}</p></div>`;
+                return;
+            }
+
+            alertsList.innerHTML = familyState.alerts
+                .sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp))
+                .slice(0, 10)
+                .map(alert => `
+                    <div class="alert-item ${alert.type || 'info'}">
+                        <div style="display: flex; justify-content: space-between; align-items: start;">
+                            <div>
+                                <strong>${alert.warkariName || T('defaultWarkariName')}</strong> ${T('madePayment')}
+                                <div style="margin-top: 5px; font-size: 16px; font-weight: 700; color: ${alert.type === 'danger' ? '#e74c3c' : '#27ae60'}">
+                                    ₹${(alert.amount || 0).toFixed(2)}
+                                </div>
+                                <div style="margin-top: 8px; font-size: 13px;">
+                                    <strong>${T('vendorLabel')}</strong> ${alert.vendor || T('unknownVendor')}<br>
+                                    <strong>${T('remainingLabel')}</strong> ₹${(alert.remaining || 0).toFixed(2)}
+                                </div>
+                            </div>
+                            <span style="font-size: 12px; color: #999; white-space: nowrap; margin-left: 10px;">
+                                ${new Date(alert.timestamp).toLocaleString()}
+                            </span>
+                        </div>
+                    </div>
+                `).join('');
+        }
+
+        function displayWarkaris() {
+            const warkariList = document.getElementById('warkariList');
+
+            if (familyState.warkaris.length === 0) {
+                warkariList.innerHTML = `<div style="padding: 20px; text-align: center; color: #999;"><p>${T('noWarkarisRegistered')}</p></div>`;
+                return;
+            }
+
+            warkariList.innerHTML = familyState.warkaris.map(w => {
+                const regId = w.registrationId || w.id;
+                const docCount = w.uploadedFiles ? Object.keys(w.uploadedFiles).length : 0;
+
+                return `
+                    <div class="warkari-item" style="display: flex; justify-content: space-between; align-items: center; gap: 15px;">
+                        <div class="warkari-info">
+                            <div class="warkari-name" style="font-size: 16px; font-weight: 700;">
+                                👤 ${w.warkariName || T('defaultWarkariName')} 
+                                <span style="font-size: 12px; font-weight: normal; color: #64748b;">(${regId})</span>
+                            </div>
+                            <div class="warkari-status" style="margin-top: 4px;">
+                                ${T('registeredLabel')} ${new Date(w.timestamp).toLocaleDateString()}
+                                ${w.transactions ? ` • ${w.transactions.length}${T('transactionsSuffix')}` : ''}
+                                • 📁 ${docCount} doc(s)
+                            </div>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 12px;">
+                            <div class="warkari-balance" style="font-size: 16px;">
+                                ₹${(Number(w.totalAmount) || 0).toFixed(2)}
+                            </div>
+                            <button class="doc-btn doc-btn-view" onclick="openFamilyDocsModal('${regId}')">
+                                ${T('manageDocsBtn')}
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // ============ FAMILY DOCUMENT MANAGEMENT ============
+
+        function openFamilyDocsModal(regId) {
+            const allUsers = JSON.parse(localStorage.getItem('warkariUsers') || '[]');
+            const warkari = allUsers.find(u => u.registrationId === regId || u.id === regId);
+            if (!warkari) {
+                alert('Warkari not found');
+                return;
+            }
+
+            familyState.activeWarkariForDocs = warkari;
+
+            document.getElementById('familyDocModalTitle').textContent = `📄 Documents: ${warkari.warkariName || 'Warkari'} (${warkari.registrationId})`;
+            document.getElementById('familyDocModalMeta').textContent = `Warkari Registration ID: ${warkari.registrationId} | Family: ${familyState.familyName || 'Registered'}`;
+            
+            renderFamilyWarkariDocsList(warkari);
+            document.getElementById('familyDocsModal').style.display = 'flex';
+        }
+
+        function closeFamilyDocsModal() {
+            document.getElementById('familyDocsModal').style.display = 'none';
+            familyState.activeWarkariForDocs = null;
+        }
+
+        function renderFamilyWarkariDocsList(warkari) {
+            const container = document.getElementById('familyWarkariDocsList');
+            const docDefs = [
+                { key: 'idProof', label: 'ID Proof (Aadhaar / PAN / DL)', icon: '📋' },
+                { key: 'medicalDetails', label: 'Medical Records / Conditions', icon: '🏥' },
+                { key: 'additionalDoc', label: 'Additional Document / Insurance', icon: '📄' }
+            ];
+
+            const files = warkari.uploadedFiles || {};
+            let html = '';
+
+            docDefs.forEach(def => {
+                const doc = files[def.key];
+                if (doc) {
+                    const docName = typeof doc === 'string' ? doc : doc.name;
+                    const isPdf = (typeof doc === 'object' && doc.type?.includes('pdf')) || docName.toLowerCase().endsWith('.pdf');
+                    const isImg = (typeof doc === 'object' && doc.type?.includes('image')) || /\.(jpg|jpeg|png|webp|gif)$/i.test(docName);
+                    const typeBadge = isPdf ? '<span class="doc-badge doc-badge-pdf">PDF</span>' : (isImg ? '<span class="doc-badge doc-badge-img">IMAGE</span>' : '<span class="doc-badge doc-badge-available">DOC</span>');
+                    const sizeText = typeof doc === 'object' && doc.size ? `${(doc.size / 1024).toFixed(1)} KB` : 'Uploaded';
+
+                    html += `
+                        <div class="doc-card">
+                            <div class="doc-card-left">
+                                <div class="doc-icon-wrap">${def.icon}</div>
+                                <div class="doc-info-wrap">
+                                    <div class="doc-title">${def.label} ${typeBadge}</div>
+                                    <div class="doc-filename">📁 ${docName} (${sizeText})</div>
+                                </div>
+                            </div>
+                            <div class="doc-actions">
+                                <button type="button" class="doc-btn doc-btn-view" onclick="openFamilyDocViewer('${def.key}')">👁️ Open</button>
+                                <button type="button" class="doc-btn doc-btn-download" onclick="downloadFamilyDoc('${def.key}')">⬇️ Download</button>
+                                <button type="button" class="doc-btn" style="background: #fee2e2; color: #dc2626;" onclick="deleteFamilyDoc('${def.key}')">🗑️</button>
+                            </div>
+                        </div>
+                    `;
+                }
+            });
+
+            if (!html) {
+                container.innerHTML = `<div style="padding: 15px; text-align: center; color: #999; font-size: 13px;"><p>${T('noDocsUploaded')}</p></div>`;
+            } else {
+                container.innerHTML = html;
+            }
+        }
+
+        function handleFamilyDocUpload(event) {
+            event.preventDefault();
+            const warkari = familyState.activeWarkariForDocs;
+            if (!warkari) return;
+
+            const docType = document.getElementById('familyDocTypeSelect').value;
+            const fileInput = document.getElementById('familyDocFileInput');
+            const file = fileInput.files[0];
+
+            if (!file) {
+                alert('Please select a file from your PC');
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const allUsers = JSON.parse(localStorage.getItem('warkariUsers') || '[]');
+                const idx = allUsers.findIndex(u => u.registrationId === warkari.registrationId || u.id === warkari.id);
+                if (idx === -1) return;
+
+                if (!allUsers[idx].uploadedFiles) {
+                    allUsers[idx].uploadedFiles = {};
+                }
+
+                allUsers[idx].uploadedFiles[docType] = {
+                    name: file.name,
+                    type: file.type || (file.name.toLowerCase().endsWith('.pdf') ? 'application/pdf' : 'image/jpeg'),
+                    size: file.size,
+                    data: e.target.result,
+                    uploadedAt: new Date().toISOString()
+                };
+
+                localStorage.setItem('warkariUsers', JSON.stringify(allUsers));
+                familyState.activeWarkariForDocs = allUsers[idx];
+                
+                // Refresh list and reload dashboard data
+                renderFamilyWarkariDocsList(allUsers[idx]);
+                loadFamilyData();
+                displayWarkaris();
+
+                fileInput.value = '';
+                alert(`✓ Document "${file.name}" uploaded successfully for ${warkari.warkariName}!`);
+            };
+
+            reader.readAsDataURL(file);
+        }
+
+        function deleteFamilyDoc(docKey) {
+            const warkari = familyState.activeWarkariForDocs;
+            if (!warkari || !confirm('Are you sure you want to remove this document?')) return;
+
+            const allUsers = JSON.parse(localStorage.getItem('warkariUsers') || '[]');
+            const idx = allUsers.findIndex(u => u.registrationId === warkari.registrationId || u.id === warkari.id);
+            if (idx !== -1 && allUsers[idx].uploadedFiles) {
+                delete allUsers[idx].uploadedFiles[docKey];
+                localStorage.setItem('warkariUsers', JSON.stringify(allUsers));
+                familyState.activeWarkariForDocs = allUsers[idx];
+                renderFamilyWarkariDocsList(allUsers[idx]);
+                loadFamilyData();
+                displayWarkaris();
+            }
+        }
+
+        function openFamilyDocViewer(docKey) {
+            const warkari = familyState.activeWarkariForDocs;
+            if (!warkari || !warkari.uploadedFiles || !warkari.uploadedFiles[docKey]) return;
+
+            const raw = warkari.uploadedFiles[docKey];
+            const docObj = typeof raw === 'string' ? { name: raw, type: raw.toLowerCase().endsWith('.pdf') ? 'application/pdf' : 'image/jpeg' } : { ...raw };
+            
+            familyState.currentViewingDoc = docObj;
+
+            const modal = document.getElementById('documentViewerModal');
+            const modalTitle = document.getElementById('docModalTitle');
+            const modalBody = document.getElementById('docModalBody');
+            const modalMeta = document.getElementById('docModalMeta');
+
+            modalTitle.innerHTML = `📄 ${docObj.name} - <span style="font-size: 14px; color: #64748b;">${warkari.warkariName}</span>`;
+
+            if (docObj.data) {
+                const isPdf = docObj.type?.includes('pdf') || docObj.name?.toLowerCase().endsWith('.pdf') || docObj.data.startsWith('data:application/pdf');
+                const isImg = docObj.type?.includes('image') || docObj.data.startsWith('data:image') || /\.(jpg|jpeg|png|webp|gif)$/i.test(docObj.name);
+
+                if (isPdf) {
+                    modalBody.innerHTML = `<iframe src="${docObj.data}#toolbar=1" class="doc-preview-frame"></iframe>`;
+                } else if (isImg) {
+                    modalBody.innerHTML = `<img src="${docObj.data}" alt="${docObj.name}" class="doc-preview-img" />`;
+                } else {
+                    modalBody.innerHTML = `<iframe src="${docObj.data}" class="doc-preview-frame"></iframe>`;
+                }
+                const sizeText = docObj.size ? `${(docObj.size / 1024).toFixed(1)} KB` : 'Uploaded Document';
+                modalMeta.textContent = `File: ${docObj.name} | Size: ${sizeText} | Warkari: ${warkari.warkariName} (${warkari.registrationId})`;
+            } else {
+                modalBody.innerHTML = `
+                    <div class="doc-certificate-card">
+                        <div class="doc-certificate-header">
+                            <h4>WARKARI SAFETY PORTAL</h4>
+                            <p>Official Verification Document</p>
+                        </div>
+                        <div class="doc-certificate-rows">
+                            <div class="doc-cert-item"><label>Warkari Name</label><span>${warkari.warkariName || 'Pilgrim'}</span></div>
+                            <div class="doc-cert-item"><label>Registration ID</label><span>${warkari.registrationId}</span></div>
+                            <div class="doc-cert-item"><label>Document</label><span>${docObj.name}</span></div>
+                            <div class="doc-cert-item"><label>Family Contact</label><span>${familyState.familyName || 'Family'} (${warkari.familyPhone || 'N/A'})</span></div>
+                        </div>
+                    </div>
+                `;
+                modalMeta.textContent = `Digital Record: ${docObj.name} | Warkari: ${warkari.warkariName}`;
+            }
+
+            modal.style.display = 'flex';
+        }
+
+        function downloadFamilyDoc(docKey) {
+            const warkari = familyState.activeWarkariForDocs;
+            if (!warkari || !warkari.uploadedFiles || !warkari.uploadedFiles[docKey]) return;
+
+            const doc = warkari.uploadedFiles[docKey];
+            if (typeof doc === 'object' && doc.data) {
+                const link = document.createElement('a');
+                link.href = doc.data;
+                link.download = doc.name || `${docKey}_${warkari.registrationId}`;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+            } else {
+                openFamilyDocViewer(docKey);
+            }
+        }
+
+        function closeDocViewerModal() {
+            document.getElementById('documentViewerModal').style.display = 'none';
+            familyState.currentViewingDoc = null;
+        }
+
+        function openDocInNewTab() {
+            const doc = familyState.currentViewingDoc;
+            if (!doc || !doc.data) return;
+            const win = window.open('', '_blank');
+            if (doc.type?.includes('pdf') || doc.data.startsWith('data:application/pdf')) {
+                win.document.write(`<iframe src="${doc.data}" style="width:100vw;height:100vh;border:none;"></iframe>`);
+            } else {
+                win.document.write(`<img src="${doc.data}" style="max-width:95%;max-height:95vh;margin:auto;display:block;" />`);
+            }
+            win.document.close();
+        }
+
+        function downloadCurrentDoc() {
+            const doc = familyState.currentViewingDoc;
+            if (!doc || !doc.data) return;
+            const link = document.createElement('a');
+            link.href = doc.data;
+            link.download = doc.name || 'Warkari_Document';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        function updateDailyLimit() {
+            const newLimit = parseFloat(document.getElementById('dailyLimit').value);
+
+            if (!newLimit || newLimit < 100 || newLimit > 50000) {
+                alert(T('invalidLimitAlert'));
+                return;
+            }
+
+            const limits = JSON.parse(localStorage.getItem('dailyLimits') || '{}');
+            limits[familyState.familyId] = newLimit;
+            localStorage.setItem('dailyLimits', JSON.stringify(limits));
+
+            familyState.dailyLimit = newLimit;
+            alert(T('limitUpdatedAlert') + newLimit.toLocaleString('en-IN') + T('limitUpdatedSuffix'));
+        }
+
+        function refreshData() {
+            loadFamilyData();
+            displayStats();
+            displayAlerts();
+            displayWarkaris();
+            alert(T('dataRefreshedAlert'));
+        }
+
+        function updateFamilyStatus() {
+            const status = document.getElementById('familyStatus');
+            const session = getActiveSession();
+            status.textContent = `👨‍👩‍👧 ${session.userName || T('defaultFamilyName')}`;
+        }
+    </script>
+</body>
+</html>

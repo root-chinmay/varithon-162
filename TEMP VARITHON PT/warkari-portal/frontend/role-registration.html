@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Choose Registration Role</title>
+    <style>
+        :root {
+            --primary: #5e3a8d;
+            --primary-dark: #3b255f;
+            --accent: #f0b429;
+            --bg: #f6f5fb;
+            --card: #ffffff;
+            --text: #1f2937;
+            --muted: #6b7280;
+            --success: #1e9b63;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #f3ebff, #eef7ff);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text);
+        }
+        .wrapper {
+            width: min(1100px, 92vw);
+            background: rgba(255,255,255,0.85);
+            backdrop-filter: blur(12px);
+            border-radius: 24px;
+            box-shadow: 0 18px 40px rgba(40, 15, 60, 0.12);
+            padding: 32px;
+        }
+        h1 {
+            margin: 0 0 12px;
+            text-align: center;
+            color: var(--primary-dark);
+        }
+        p {
+            margin: 0 0 28px;
+            text-align: center;
+            color: var(--muted);
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+        }
+        .role-card {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 14px;
+            background: var(--card);
+            border: 1px solid #e5e7eb;
+            border-radius: 18px;
+            padding: 20px;
+            text-decoration: none;
+            color: var(--text);
+            box-shadow: 0 10px 24px rgba(0,0,0,0.04);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .role-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 16px 26px rgba(0,0,0,0.08);
+        }
+        .icon {
+            width: 52px;
+            height: 52px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 14px;
+            background: linear-gradient(135deg, rgba(94,58,141,0.12), rgba(240,180,41,0.2));
+            font-size: 28px;
+        }
+        .name {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--primary-dark);
+        }
+        .desc {
+            color: var(--muted);
+            font-size: 0.93rem;
+            line-height: 1.5;
+        }
+        .nav {
+            margin-top: 22px;
+            text-align: center;
+        }
+        .nav a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+        <h1>Select Your Registration Type</h1>
+        <p>Choose the role you want to register as and continue with the sign-up form.</p>
+
+        <div class="grid" id="roleGrid">
+            <a class="role-card" href="family-registration.html?role=family">
+                <div class="icon">👨‍👩‍👧</div>
+                <div class="name">Family Member</div>
+                <div class="desc">Track and support your Warkari family members.</div>
+            </a>
+
+            <a class="role-card" href="warkari-registration.html?role=warkari">
+                <div class="icon">🧘</div>
+                <div class="name">Warkari</div>
+                <div class="desc">Register for pilgrim access, QR services and payment support.</div>
+            </a>
+
+            <a class="role-card" href="vendor-registration.html?role=vendor">
+                <div class="icon">🏪</div>
+                <div class="name">Vendor</div>
+                <div class="desc">Accept QR payments and serve pilgrims securely.</div>
+            </a>
+
+            <a class="role-card" href="admin-registration.html?role=admin">
+                <div class="icon">⚙️</div>
+                <div class="name">Administrator</div>
+                <div class="desc">Control user access and manage portal operations.</div>
+            </a>
+
+            <a class="role-card" href="volunteer-registration.html?role=volunteer">
+                <div class="icon">🤝</div>
+                <div class="name">Volunteer</div>
+                <div class="desc">Support field operations and pilgrim assistance.</div>
+            </a>
+
+            <a class="role-card" href="police-registration.html?role=police">
+                <div class="icon">👮</div>
+                <div class="name">Police Officer</div>
+                <div class="desc">Emergency and security monitoring access.</div>
+            </a>
+        </div>
+
+        <div class="nav">
+            <a href="login.html">← Back to Login</a>
+        </div>
+    </div>
+
+    <script>
+        const roleMap = {
+            family: 'family-registration.html',
+            warkari: 'warkari-registration.html',
+            vendor: 'vendor-registration.html',
+            admin: 'admin-registration.html',
+            volunteer: 'volunteer-registration.html',
+            police: 'police-registration.html'
+        };
+
+        const urlRole = new URLSearchParams(window.location.search).get('role');
+        if (urlRole && roleMap[urlRole]) {
+            sessionStorage.setItem('selectedRegistrationRole', urlRole);
+            window.location.href = roleMap[urlRole] + '?role=' + urlRole;
+        }
+    </script>
+</body>
+</html>

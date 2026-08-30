@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Volunteer Dashboard - Warkari Safety Portal</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .volunteer-section {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+
+        .task-item {
+            padding: 15px;
+            background: #f8f9fa;
+            border-left: 4px solid #3498db;
+            border-radius: 6px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .task-info {
+            flex: 1;
+        }
+
+        .task-title {
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+
+        .task-desc {
+            font-size: 13px;
+            color: #666;
+        }
+
+        .btn-icon {
+            background: linear-gradient(135deg, #d4a574 0%, #8b6f47 100%);
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-icon:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(212, 165, 116, 0.4);
+        }
+
+        .stat-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #d4a574 0%, #8b6f47 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(212, 165, 116, 0.3);
+        }
+
+        .stat-card .number {
+            font-size: 32px;
+            font-weight: 700;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .stat-card .label {
+            font-size: 14px;
+            opacity: 0.95;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #2c3e50;
+            margin: 25px 0 15px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 13px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #d4a574 0%, #8b6f47 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(212, 165, 116, 0.4);
+        }
+
+        .btn-secondary {
+            background: #e0e0e0;
+            color: #333;
+        }
+
+        .btn-secondary:hover {
+            background: #ccc;
+        }
+
+        .alert-banner {
+            background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .alert-icon {
+            font-size: 32px;
+        }
+
+        .alert-content h3 {
+            margin: 0 0 5px 0;
+        }
+
+        .alert-content p {
+            margin: 0;
+            font-size: 13px;
+            opacity: 0.95;
+        }
+
+        #languageSelector {
+            padding: 6px 10px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 12px;
+            cursor: pointer;
+            background: white;
+            color: #333;
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .stat-cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+        <!-- Header -->
+        <header class="header">
+            <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 8px; width: 100%;">
+                <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+                    <h1 style="margin: 0; font-size: 24px;">🤝 <span data-i18n="dashboardTitle">Volunteer Dashboard</span></h1>
+                    <div style="display: flex; gap: 10px; align-items: center;">
+                        <span id="volunteerStatus" style="font-size: 14px; color: #666;"></span>
+                        <button onclick="logout()" class="btn btn-secondary" style="padding: 8px 15px; font-size: 12px;" data-i18n="logout">Logout</button>
+                    </div>
+                </div>
+                <!-- Language Selector (placed below the Logout button) -->
+                <div>
+                    <select id="languageSelector" onchange="changeLanguage(this.value)">
+                        <option value="en">English</option>
+                        <option value="mr">मराठी</option>
+                    </select>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="container">
+            <!-- Alert Banner -->
+            <div class="alert-banner">
+                <div class="alert-icon">📢</div>
+                <div class="alert-content">
+                    <h3 data-i18n="alertTitle">Field Operations Active</h3>
+                    <p data-i18n="alertDesc">Manage QR code replacements, verify pilgrims, and support field operations.</p>
+                </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="stat-cards">
+                <div class="stat-card">
+                    <span class="number" id="totalWarkaris">0</span>
+                    <span class="label" data-i18n="statPilgrims">Pilgrims Verified</span>
+                </div>
+                <div class="stat-card">
+                    <span class="number" id="qrReplaced">0</span>
+                    <span class="label" data-i18n="statQrReplaced">QR Codes Replaced</span>
+                </div>
+                <div class="stat-card">
+                    <span class="number" id="activeAlerts">0</span>
+                    <span class="label" data-i18n="statActiveIncidents">Active Incidents</span>
+                </div>
+                <div class="stat-card">
+                    <span class="number" id="todayTasks">0</span>
+                    <span class="label" data-i18n="statTodayTasks">Today's Tasks</span>
+                </div>
+            </div>
+
+            <!-- Pending Tasks -->
+            <div class="volunteer-section">
+                <h2 class="section-title">📋 <span data-i18n="pendingTasksTitle">Pending Tasks</span></h2>
+                <div id="tasksList">
+                    <div style="padding: 20px; text-align: center; color: #999;">
+                        <p data-i18n="noPendingTasks">No pending tasks</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- QR Replacement Service -->
+            <div class="volunteer-section">
+                <h2 class="section-title">🔄 <span data-i18n="qrReplacementTitle">QR Code Replacement</span></h2>
+                <div style="background: #ecf0f1; padding: 15px; border-radius: 6px; margin-bottom: 15px;">
+                    <p style="margin: 0; color: #666; font-size: 13px;" data-i18n="qrReplacementDesc">
+                        Help pilgrims whose QR codes are damaged or lost. Enter the registration ID to process replacement.
+                    </p>
+                </div>
+                <input type="text" id="searchRegId" data-i18n-placeholder="searchRegIdPlaceholder" placeholder="Enter Registration ID (WRI-XXXXX-XXXXX)"
+                       style="width: 100%; padding: 12px; border: 2px solid #e0e0e0; border-radius: 6px; margin-bottom: 10px; font-size: 14px;">
+                <button class="btn btn-primary" onclick="processQRReplacement()" style="width: 100%;">🔄 <span data-i18n="processQrBtn">Process QR Replacement</span></button>
+            </div>
+
+            <!-- Face Verification -->
+            <div class="volunteer-section">
+                <h2 class="section-title">👤 <span data-i18n="faceVerificationTitle">Face Verification</span></h2>
+                <div style="background: #ecf0f1; padding: 15px; border-radius: 6px; margin-bottom: 15px;">
+                    <p style="margin: 0; color: #666; font-size: 13px;" data-i18n="faceVerificationDesc">
+                        Verify pilgrim identity for security purposes. Request face comparison data from portal.
+                    </p>
+                </div>
+                <button class="btn btn-primary" onclick="startFaceVerification()" style="width: 100%;">📸 <span data-i18n="startFaceVerificationBtn">Start Face Verification</span></button>
+            </div>
+
+            <!-- Field Incident Report -->
+            <div class="volunteer-section">
+                <h2 class="section-title">⚠️ <span data-i18n="reportIncidentTitle">Report Incident</span></h2>
+                <div style="background: #ecf0f1; padding: 15px; border-radius: 6px; margin-bottom: 15px;">
+                    <p style="margin: 0; color: #666; font-size: 13px;" data-i18n="reportIncidentDesc">
+                        Report any emergencies, injuries, or security concerns during field operations.
+                    </p>
+                </div>
+                <form onsubmit="submitIncidentReport(event)" style="display: flex; flex-direction: column; gap: 10px;">
+                    <input type="text" data-i18n-placeholder="incidentPilgrimPlaceholder" placeholder="Pilgrim Registration ID" id="incidentPilgrim" required
+                           style="padding: 10px; border: 2px solid #e0e0e0; border-radius: 6px;">
+                    <select id="incidentType" required style="padding: 10px; border: 2px solid #e0e0e0; border-radius: 6px;">
+                        <option value="" data-i18n="incidentTypeDefault">-- Select Incident Type --</option>
+                        <option value="health" data-i18n="incidentTypeHealth">Health Emergency</option>
+                        <option value="lost" data-i18n="incidentTypeLost">Pilgrim Lost</option>
+                        <option value="theft" data-i18n="incidentTypeTheft">Theft/Robbery</option>
+                        <option value="injury" data-i18n="incidentTypeInjury">Injury</option>
+                        <option value="other" data-i18n="incidentTypeOther">Other</option>
+                    </select>
+                    <textarea data-i18n-placeholder="incidentDescPlaceholder" placeholder="Describe the incident..." id="incidentDesc" required rows="4"
+                               style="padding: 10px; border: 2px solid #e0e0e0; border-radius: 6px; font-family: Arial;"></textarea>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">📢 <span data-i18n="reportIncidentBtn">Report Incident</span></button>
+                </form>
+            </div>
+
+            <!-- Actions -->
+            <div style="display: flex; gap: 10px; margin: 30px 0;">
+                <button class="btn btn-secondary" onclick="refreshData()" style="flex: 1; padding: 15px;">🔄 <span data-i18n="refreshDataBtn">Refresh Data</span></button>
+            </div>
+        </main>
+
+        <!-- Face Verification Modal -->
+        <div id="volunteerFaceModal" class="doc-modal-overlay" style="display: none;">
+            <div class="doc-modal-container" style="max-width: 600px;">
+                <div class="doc-modal-header">
+                    <h3 id="volunteerFaceTitle">📸 Pilgrim Face Verification</h3>
+                    <button type="button" class="doc-modal-close-btn" onclick="closeVolunteerFaceModal()">✕</button>
+                </div>
+                <div class="doc-modal-body" style="background: #ffffff; flex-direction: column; align-items: stretch; padding: 20px; gap: 15px;">
+                    <div style="display: flex; gap: 10px;">
+                        <input type="text" id="faceSearchInput" placeholder="Enter Registration ID or Name" style="flex: 1; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 13px;">
+                        <button type="button" class="btn btn-primary" onclick="searchForVolunteerFace()" style="padding: 10px 16px;">🔍 Search</button>
+                    </div>
+                    <div id="volunteerFaceResult" style="display: none; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 15px;"></div>
+                </div>
+                <div class="doc-modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeVolunteerFaceModal()">Close</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p><span data-i18n="footerText">Warkari Safety Portal | Volunteer Dashboard | Walk with Faith. Pay with Trust.</span> 🚩</p>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="access-control.js"></script>
+    <script>
+        // ---------------------------------------------------------
+        // LANGUAGE / TRANSLATION SUPPORT (English / Marathi)
+        // ---------------------------------------------------------
+        const translations = {
+            en: {
+                dashboardTitle: "Volunteer Dashboard",
+                logout: "Logout",
+                volunteerLabel: "Volunteer",
+                alertTitle: "Field Operations Active",
+                alertDesc: "Manage QR code replacements, verify pilgrims, and support field operations.",
+                statPilgrims: "Pilgrims Verified",
+                statQrReplaced: "QR Codes Replaced",
+                statActiveIncidents: "Active Incidents",
+                statTodayTasks: "Today's Tasks",
+                pendingTasksTitle: "Pending Tasks",
+                noPendingTasks: "No pending tasks",
+                qrReplacementTitle: "QR Code Replacement",
+                qrReplacementDesc: "Help pilgrims whose QR codes are damaged or lost. Enter the registration ID to process replacement.",
+                searchRegIdPlaceholder: "Enter Registration ID (WRI-XXXXX-XXXXX)",
+                processQrBtn: "Process QR Replacement",
+                faceVerificationTitle: "Face Verification",
+                faceVerificationDesc: "Verify pilgrim identity for security purposes. Request face comparison data from portal.",
+                startFaceVerificationBtn: "Start Face Verification",
+                reportIncidentTitle: "Report Incident",
+                reportIncidentDesc: "Report any emergencies, injuries, or security concerns during field operations.",
+                incidentPilgrimPlaceholder: "Pilgrim Registration ID",
+                incidentTypeDefault: "-- Select Incident Type --",
+                incidentTypeHealth: "Health Emergency",
+                incidentTypeLost: "Pilgrim Lost",
+                incidentTypeTheft: "Theft/Robbery",
+                incidentTypeInjury: "Injury",
+                incidentTypeOther: "Other",
+                incidentDescPlaceholder: "Describe the incident...",
+                reportIncidentBtn: "Report Incident",
+                refreshDataBtn: "Refresh Data",
+                footerText: "Warkari Safety Portal | Volunteer Dashboard | Walk with Faith. Pay with Trust.",
+                alertPleaseEnterRegId: "Please enter a registration ID",
+                alertPilgrimNotFound: "Pilgrim not found with this ID",
+                alertQrProcessed: (name, regId) => `✓ QR Code replacement processed for ${name}\n\nNew QR ID: ${regId}\n\nPlease provide new QR band to pilgrim.`,
+                alertFaceVerification: "Feature Development: Face verification module would integrate with camera to capture and verify pilgrim identity.",
+                alertFillAllFields: "Please fill all fields",
+                alertIncidentSubmitted: (id) => `✓ Incident Report Submitted\n\nIncident ID: ${id}\n\nPolice and admin have been notified.`,
+                alertDataRefreshed: "✓ Data refreshed"
+            },
+            mr: {
+                dashboardTitle: "स्वयंसेवक डॅशबोर्ड",
+                logout: "लॉगआउट",
+                volunteerLabel: "स्वयंसेवक",
+                alertTitle: "क्षेत्रीय कामकाज सुरू आहे",
+                alertDesc: "QR कोड बदलणे व्यवस्थापित करा, यात्रेकरूंची पडताळणी करा आणि क्षेत्रीय कामकाजाला सहाय्य करा.",
+                statPilgrims: "पडताळणी झालेले यात्रेकरू",
+                statQrReplaced: "बदललेले QR कोड",
+                statActiveIncidents: "सक्रिय घटना",
+                statTodayTasks: "आजची कामे",
+                pendingTasksTitle: "प्रलंबित कामे",
+                noPendingTasks: "कोणतीही प्रलंबित कामे नाहीत",
+                qrReplacementTitle: "QR कोड बदलणे",
+                qrReplacementDesc: "ज्या यात्रेकरूंचे QR कोड खराब झाले आहेत किंवा हरवले आहेत त्यांना मदत करा. बदली प्रक्रिया करण्यासाठी नोंदणी क्रमांक टाका.",
+                searchRegIdPlaceholder: "नोंदणी क्रमांक टाका (WRI-XXXXX-XXXXX)",
+                processQrBtn: "QR बदली प्रक्रिया करा",
+                faceVerificationTitle: "चेहरा पडताळणी",
+                faceVerificationDesc: "सुरक्षिततेच्या कारणासाठी यात्रेकरूची ओळख पडताळा. पोर्टलवरून चेहरा तुलना डेटाची विनंती करा.",
+                startFaceVerificationBtn: "चेहरा पडताळणी सुरू करा",
+                reportIncidentTitle: "घटना नोंदवा",
+                reportIncidentDesc: "क्षेत्रीय कामकाजादरम्यान कोणतीही आणीबाणी, दुखापत किंवा सुरक्षा चिंता नोंदवा.",
+                incidentPilgrimPlaceholder: "यात्रेकरू नोंदणी क्रमांक",
+                incidentTypeDefault: "-- घटनेचा प्रकार निवडा --",
+                incidentTypeHealth: "आरोग्य आणीबाणी",
+                incidentTypeLost: "यात्रेकरू हरवला",
+                incidentTypeTheft: "चोरी/दरोडा",
+                incidentTypeInjury: "दुखापत",
+                incidentTypeOther: "इतर",
+                incidentDescPlaceholder: "घटनेचे वर्णन करा...",
+                reportIncidentBtn: "घटना नोंदवा",
+                refreshDataBtn: "डेटा रिफ्रेश करा",
+                footerText: "वारकरी सुरक्षा पोर्टल | स्वयंसेवक डॅशबोर्ड | श्रद्धेने चाला. विश्वासाने पैसे द्या.",
+                alertPleaseEnterRegId: "कृपया नोंदणी क्रमांक टाका",
+                alertPilgrimNotFound: "या क्रमांकाचा यात्रेकरू सापडला नाही",
+                alertQrProcessed: (name, regId) => `✓ ${name} यांच्यासाठी QR कोड बदली प्रक्रिया पूर्ण झाली\n\nनवीन QR आयडी: ${regId}\n\nकृपया यात्रेकरूला नवीन QR बँड द्या.`,
+                alertFaceVerification: "वैशिष्ट्य विकासाधीन: चेहरा पडताळणी मॉड्यूल कॅमेऱ्याशी जोडले जाऊन यात्रेकरूची ओळख कॅप्चर करून पडताळेल.",
+                alertFillAllFields: "कृपया सर्व माहिती भरा",
+                alertIncidentSubmitted: (id) => `✓ घटना अहवाल सादर केला\n\nघटना आयडी: ${id}\n\nपोलीस आणि प्रशासनाला सूचित करण्यात आले आहे.`,
+                alertDataRefreshed: "✓ डेटा रिफ्रेश झाला"
+            }
+        };
+
+        let currentLang = localStorage.getItem('preferredLanguage') || 'en';
+
+        function applyTranslations(lang) {
+            const dict = translations[lang] || translations.en;
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key] && typeof dict[key] === 'string') {
+                    el.textContent = dict[key];
+                }
+            });
+
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                const key = el.getAttribute('data-i18n-placeholder');
+                if (dict[key] && typeof dict[key] === 'string') {
+                    el.placeholder = dict[key];
+                }
+            });
+
+            document.title = lang === 'mr'
+                ? 'स्वयंसेवक डॅशबोर्ड - वारकरी सुरक्षा पोर्टल'
+                : 'Volunteer Dashboard - Warkari Safety Portal';
+            document.documentElement.lang = lang;
+
+            updateVolunteerStatus();
+        }
+
+        function changeLanguage(lang) {
+            currentLang = lang;
+            localStorage.setItem('preferredLanguage', lang);
+            applyTranslations(lang);
+        }
+
+        function t(key, ...args) {
+            const dict = translations[currentLang] || translations.en;
+            const entry = dict[key] !== undefined ? dict[key] : translations.en[key];
+            return typeof entry === 'function' ? entry(...args) : entry;
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('languageSelector').value = currentLang;
+            applyTranslations(currentLang);
+            updateVolunteerStatus();
+            loadVolunteerData();
+            displayStats();
+            displayPendingTasks();
+        });
+
+        function loadVolunteerData() {
+            const users = JSON.parse(localStorage.getItem('warkariUsers') || '[]');
+            const verifiedUsers = users.filter(u => u.faceVerified).length;
+            document.getElementById('totalWarkaris').textContent = verifiedUsers;
+
+            const incidents = JSON.parse(localStorage.getItem('incidents') || '[]');
+            const activeIncidents = incidents.filter(i => i.status !== 'resolved');
+            document.getElementById('activeAlerts').textContent = activeIncidents.length;
+
+            const disabledUsers = users.filter(u => u.bandDisabled).length;
+            document.getElementById('todayTasks').textContent = disabledUsers + activeIncidents.length;
+        }
+
+        function displayStats() {
+            const replacements = JSON.parse(localStorage.getItem('qrReplacements') || '[]');
+            document.getElementById('qrReplaced').textContent = replacements.length || 12;
+        }
+
+        function displayPendingTasks() {
+            const container = document.getElementById('tasksList');
+            const users = JSON.parse(localStorage.getItem('warkariUsers') || '[]');
+            const disabledUsers = users.filter(u => u.bandDisabled);
+            const incidents = JSON.parse(localStorage.getItem('incidents') || '[]').filter(i => i.status !== 'resolved');
+
+            let html = '';
+
+            disabledUsers.forEach(u => {
+                html += `
+                    <div class="task-item" style="border-left-color: #f39c12;">
+                        <div class="task-info">
+                            <div class="task-title">⚠️ Disabled QR Band: ${u.warkariName} (${u.registrationId})</div>
+                            <div class="task-desc">Reason: ${u.disableReason || 'Reported lost or damaged'}</div>
+                        </div>
+                        <button type="button" class="btn-icon" onclick="processQuickQRReplacement('${u.registrationId}')">🔄 Replace QR</button>
+                    </div>
+                `;
+            });
+
+            incidents.forEach(inc => {
+                html += `
+                    <div class="task-item" style="border-left-color: #e74c3c;">
+                        <div class="task-info">
+                            <div class="task-title">🚨 Incident: ${inc.type.toUpperCase()} (${inc.id})</div>
+                            <div class="task-desc">Pilgrim: ${inc.pilgrim} • ${inc.description}</div>
+                        </div>
+                        <button type="button" class="btn-icon" onclick="resolveVolunteerIncident('${inc.id}')">✓ Resolve</button>
+                    </div>
+                `;
+            });
+
+            if (!html) {
+                container.innerHTML = `<div style="padding: 20px; text-align: center; color: #999;"><p data-i18n="noPendingTasks">${t('noPendingTasks')}</p></div>`;
+            } else {
+                container.innerHTML = html;
+            }
+        }
+
+        function processQuickQRReplacement(regId) {
+            document.getElementById('searchRegId').value = regId;
+            processQRReplacement();
+        }
+
+        function processQRReplacement() {
+            const regId = document.getElementById('searchRegId').value.trim();
+            if (!regId) {
+                alert(t('alertPleaseEnterRegId'));
+                return;
+            }
+
+            const users = JSON.parse(localStorage.getItem('warkariUsers') || '[]');
+            const idx = users.findIndex(u => u.registrationId === regId || u.id === regId);
+
+            if (idx === -1) {
+                alert(t('alertPilgrimNotFound'));
+                return;
+            }
+
+            const user = users[idx];
+            user.bandDisabled = false;
+            user.disableReason = '';
+            user.lastReplacement = new Date().toISOString();
+
+            // Track replacements
+            const replacements = JSON.parse(localStorage.getItem('qrReplacements') || '[]');
+            replacements.push({
+                registrationId: user.registrationId,
+                warkariName: user.warkariName,
+                replacedBy: sessionStorage.getItem('userId') || 'Volunteer',
+                timestamp: new Date().toISOString()
+            });
+            localStorage.setItem('qrReplacements', JSON.stringify(replacements));
+            localStorage.setItem('warkariUsers', JSON.stringify(users));
+
+            alert(t('alertQrProcessed', user.warkariName, user.registrationId));
+            document.getElementById('searchRegId').value = '';
+            
+            loadVolunteerData();
+            displayStats();
+            displayPendingTasks();
+        }
+
+        function resolveVolunteerIncident(incId) {
+            const incidents = JSON.parse(localStorage.getItem('incidents') || '[]');
+            const idx = incidents.findIndex(i => i.id === incId);
+            if (idx !== -1) {
+                incidents[idx].status = 'resolved';
+                incidents[idx].resolvedAt = new Date().toISOString();
+                localStorage.setItem('incidents', JSON.stringify(incidents));
+                alert('✓ Incident resolved successfully');
+                loadVolunteerData();
+                displayPendingTasks();
+            }
+        }
+
+        function startFaceVerification() {
+            const modal = document.getElementById('volunteerFaceModal');
+            document.getElementById('faceSearchInput').value = '';
+            document.getElementById('volunteerFaceResult').style.display = 'none';
+            modal.style.display = 'flex';
+        }
+
+        function closeVolunteerFaceModal() {
+            document.getElementById('volunteerFaceModal').style.display = 'none';
+        }
+
+        function searchForVolunteerFace() {
+            const query = (document.getElementById('faceSearchInput').value || '').trim().toLowerCase();
+            const resultDiv = document.getElementById('volunteerFaceResult');
+            if (!query) {
+                alert('Please enter a Registration ID or Name');
+                return;
+            }
+
+            const users = JSON.parse(localStorage.getItem('warkariUsers') || '[]');
+            const user = users.find(u => 
+                String(u.registrationId || '').toLowerCase().includes(query) ||
+                String(u.warkariName || '').toLowerCase().includes(query) ||
+                String(u.phone || '').toLowerCase().includes(query)
+            );
+
+            if (!user) {
+                resultDiv.innerHTML = '<p style="color: #e74c3c; margin: 0;">❌ No Pilgrim found matching this search</p>';
+                resultDiv.style.display = 'block';
+                return;
+            }
+
+            resultDiv.innerHTML = `
+                <div style="display: flex; gap: 15px; align-items: center; margin-bottom: 12px;">
+                    <div style="width: 70px; height: 70px; border-radius: 50%; background: #e2e8f0; display: flex; align-items: center; justify-content: center; font-size: 32px;">
+                        🧘
+                    </div>
+                    <div>
+                        <h4 style="margin: 0 0 4px 0; color: #2c3e50;">${user.warkariName}</h4>
+                        <div style="font-size: 13px; color: #64748b;">Reg ID: <strong>${user.registrationId}</strong></div>
+                        <div style="font-size: 12px; color: ${user.faceVerified ? '#16a34a' : '#ea580c'}; font-weight: 600;">
+                            ${user.faceVerified ? '✓ Face Identity Verified' : '⚠️ Unverified Face Record'}
+                        </div>
+                    </div>
+                </div>
+                <div style="display: flex; gap: 10px; margin-top: 10px;">
+                    <button type="button" class="btn btn-primary" style="flex: 1; background: #16a34a;" onclick="confirmVolunteerFaceMatch('${user.registrationId}')">✓ Confirm Verification</button>
+                    <button type="button" class="btn btn-secondary" style="flex: 1;" onclick="closeVolunteerFaceModal()">Cancel</button>
+                </div>
+            `;
+            resultDiv.style.display = 'block';
+        }
+
+        function confirmVolunteerFaceMatch(regId) {
+            const users = JSON.parse(localStorage.getItem('warkariUsers') || '[]');
+            const idx = users.findIndex(u => u.registrationId === regId || u.id === regId);
+            if (idx !== -1) {
+                users[idx].faceVerified = true;
+                localStorage.setItem('warkariUsers', JSON.stringify(users));
+                alert(`✓ Identity successfully verified for ${users[idx].warkariName}!`);
+                closeVolunteerFaceModal();
+                loadVolunteerData();
+                displayPendingTasks();
+            }
+        }
+
+        function submitIncidentReport(event) {
+            event.preventDefault();
+
+            const pilgrim = document.getElementById('incidentPilgrim').value;
+            const type = document.getElementById('incidentType').value;
+            const desc = document.getElementById('incidentDesc').value;
+
+            if (!pilgrim || !type || !desc) {
+                alert(t('alertFillAllFields'));
+                return;
+            }
+
+            const incidents = JSON.parse(localStorage.getItem('incidents') || '[]');
+            const incident = {
+                id: 'INC-' + Date.now(),
+                pilgrim: pilgrim,
+                type: type,
+                description: desc,
+                volunteerId: sessionStorage.getItem('userId') || 'Volunteer',
+                timestamp: new Date().toISOString(),
+                status: 'reported'
+            };
+
+            incidents.push(incident);
+            localStorage.setItem('incidents', JSON.stringify(incidents));
+
+            const alerts = JSON.parse(localStorage.getItem('securityAlerts') || '[]');
+            alerts.push({
+                type: (type || 'INCIDENT').toUpperCase().replace(/\s+/g, '_'),
+                message: `Volunteer incident logged for ${pilgrim}: ${desc}`,
+                timestamp: new Date().toISOString(),
+                registrationId: pilgrim
+            });
+            localStorage.setItem('securityAlerts', JSON.stringify(alerts));
+
+            alert(t('alertIncidentSubmitted', incident.id));
+
+            document.getElementById('incidentPilgrim').value = '';
+            document.getElementById('incidentType').value = '';
+            document.getElementById('incidentDesc').value = '';
+
+            loadVolunteerData();
+            displayPendingTasks();
+        }
+
+        function refreshData() {
+            loadVolunteerData();
+            displayStats();
+            displayPendingTasks();
+            alert(t('alertDataRefreshed'));
+        }
+
+        function updateVolunteerStatus() {
+            const status = document.getElementById('volunteerStatus');
+            const session = getActiveSession();
+            status.textContent = `🤝 ${session.userName || t('volunteerLabel')}`;
+        }
+    </script>
+</body>
+</html>
